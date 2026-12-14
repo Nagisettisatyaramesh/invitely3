@@ -1,48 +1,7 @@
 import Link from "next/link";
 import { cx, photoOf } from "@/lib/format";
-import type { Collection, Home, Look } from "@/lib/types";
+import type { Home, Look } from "@/lib/types";
 import { Photo } from "../ui/Photo";
-import { WeaveBand } from "../ui/WeaveBand";
-
-/* ---------- signature collections: a hung exhibition, every frame a different size ---------- */
-const HANG = [
-  "md:col-span-7 aspect-[4/5] md:aspect-[5/6]",
-  "md:col-span-4 md:col-start-9 md:mt-[22vw] aspect-[3/4]",
-  "md:col-span-4 md:col-start-2 md:mt-[4vw] aspect-[3/4]",
-  "md:col-span-6 md:col-start-7 md:mt-[9vw] aspect-[4/5]",
-  "md:col-span-5 md:mt-[5vw] aspect-[4/5]",
-  "md:col-span-5 md:col-start-8 md:mt-[12vw] aspect-[3/4]"
-];
-/* these three also walk the runway, so here they are shown as cloth: a close crop of the same photograph */
-const CROP: Record<number, string> = { 2: "origin-[52%_62%] !scale-[1.9] group-hover:!scale-100", 3: "origin-[62%_70%] !scale-[1.8] group-hover:!scale-100", 4: "origin-[60%_72%] !scale-[1.8] group-hover:!scale-100" };
-/* on hover the camera moves: whole pictures go in to the cloth, close crops step back to the woman wearing it */
-const INTO = "origin-[55%_70%] group-hover:!scale-[1.4]";
-export function Collections({ items }: { items: Collection[] }) {
-  return (
-    <section className="sec" aria-labelledby="collections">
-      <div className="wrap">
-        <div className="flex flex-wrap items-end justify-between gap-6 pb-[clamp(40px,6vw,96px)]">
-          <h2 id="collections" className="h1 max-w-[12ch]">Six weaves, six temperaments</h2>
-          <Link href="/collections" className="lnk">All collections</Link>
-        </div>
-        <div className="grid gap-x-6 gap-y-14 md:grid-cols-12">
-          {items.slice(0, 6).map((c, i) => {
-            const [, span, ratio] = HANG[i].match(/^(.*?)((?:md:)?aspect-.*)$/)!;
-            return (
-              <Link key={c.slug} href={`/collections/${c.slug}`} className={cx("group block", span)}>
-                <div data-rv="img"><Photo src={c.image} alt="" focus="50% 28%" sizes="(min-width:768px) 70vw, 120vw" className={ratio} imgClass={CROP[i] ?? INTO} /></div>
-                <WeaveBand slug={c.slug} className="mt-4 text-gold-ink" />
-                <h3 className="h2 mt-4">{c.title}</h3>
-                <p className="mt-2 max-w-[46ch] text-soft">{c.description}</p>
-                <p className="lnk mt-2">{c.count ? `Shop ${c.count} ${c.count === 1 ? "saree" : "sarees"}` : "View collection"}</p>
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ---------- the art of weaving ---------- */
 const CRAFT = [
@@ -88,7 +47,7 @@ export function LookSpread({ l, i, as: H = "h3" }: { l: Look; i: number; as?: "h
     return (
       <article className="on-dark relative text-cream">
         <Photo src={l.image} alt="" focus={l.focus} sizes="100vw" className="h-[86svh] min-h-[520px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(28_9_16/0.78),transparent_58%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(42_7_18/0.78),transparent_58%)]" />
         <div className="wrap absolute inset-x-0 bottom-0 pb-12 md:pb-16">{copy}</div>
       </article>
     );
@@ -98,15 +57,6 @@ export function LookSpread({ l, i, as: H = "h3" }: { l: Look; i: number; as?: "h
       <div data-rv="img" className={right ? "md:order-2 md:col-span-7 md:col-start-6" : "md:col-span-6"}><Photo src={l.image} alt="" focus={l.focus} sizes="(min-width:768px) 55vw, 92vw" className={i % 2 ? "aspect-[4/5]" : "aspect-[5/6]"} /></div>
       <div className={cx("md:pb-10", right ? "md:order-1 md:col-span-5" : "md:col-span-5 md:col-start-8")}>{copy}</div>
     </article>
-  );
-}
-export function LookbookTeaser({ looks }: { looks: Look[] }) {
-  if (!looks.length) return null;
-  return (
-    <section aria-label="Lookbook" className="grid gap-[var(--sec)] pt-[var(--sec)]">
-      {looks.slice(0, 2).map((l, i) => <LookSpread key={l.id} l={l} i={i} />)}
-      <div className="wrap -mt-[calc(var(--sec)*0.4)]"><Link href="/lookbook" className="btn btn-ghost">Open the lookbook</Link></div>
-    </section>
   );
 }
 

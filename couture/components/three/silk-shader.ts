@@ -1,7 +1,5 @@
 /**
- * Silk, as GLSL. Two shapes share one weave:
- *  - DRAPE: the hero cloth, a pleated length drawn across the photograph
- *  - RIBBON: the six-yard installation, a long saree hanging in space
+ * Silk, as GLSL: a long saree hanging in space.
  *
  * Fold geometry is evaluated three times per vertex so normals and thread directions are exact,
  * then lit per pixel as satin: highlights stretch across the floating threads instead of forming
@@ -12,102 +10,6 @@ vec3 hash3(vec2 p){ vec3 q = vec3(dot(p,vec2(127.1,311.7)), dot(p,vec2(269.5,183
 float vnoise(vec2 p){
   vec2 i=floor(p), f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.);
   return mix(mix(hash3(i).x, hash3(i+vec2(1,0)).x, f.x), mix(hash3(i+vec2(0,1)).x, hash3(i+vec2(1,1)).x, f.x), f.y)*2.-1.;
-}
-`;
-
-export const drapeShape = /* glsl */ `
-uniform float uTime, uAspect, uIn, uClose, uPortrait;
-uniform vec2 uPointer;
-uniform float uStir;
-${noise}
-// leading edge of the cloth, 0..1 across the frame, at height v
-float drapeEdge(float v){
-  float sway = .010*sin(uTime*.42+v*3.2) + .006*sin(uTime*.71+v*6.1);
-  float rest = mix(.465 + .155*pow(1.-v,1.7) - .10*v + .035*sin(v*4.2+.6), .60 + .045*sin(v*3.3+.4) - .05*v, uPortrait);
-  float shut = 1.16 + .05*sin(v*5.);
-#ifdef VEIL
-  rest += mix(.022 + .06*pow(1.-v,1.5) + .012*sin(v*6.+1.3+uTime*.21), .065 + .03*sin(v*5.+2.+uTime*.2), uPortrait);
-  sway *= 1.5;
-#endif
-  return mix(-.12, mix(rest, shut, uClose), uIn) + sway*(1.-uClose*.7);
-}
-vec3 drapeAt(vec2 uv){
-  float u = uv.x, v = uv.y;
-  float e = drapeEdge(v);
-  float slack = 1. - .62*uClose;                       // pleats open as the cloth is drawn across
-  float drift = .05*vnoise(vec2(v*1.6, uTime*.09)) + .035*vnoise(vec2(v*3.4+7., uTime*.13));
-  float w = u + drift + .16*(1.-v)*(u-.15);             // pleats fan out towards the floor
-  float depth = mix(.55, 1., smoothstep(0.,.75,1.-v));
-  float p1 = w*31.4 + .9*vnoise(vec2(w*3.1, v*.7));
-  float p2 = w*52.7 + 1.7 + 1.3*vnoise(vec2(w*2.3+9., v*1.1 + uTime*.03));
-  float a1 = .074*depth*slack*(.65+.5*vnoise(vec2(w*4.3, 2.)));
-  float a2 = .030*depth*slack;
-  float z = a1*sin(p1) + a2*sin(p2);
-  float x = u - (.55*a1*cos(p1) + .45*a2*cos(p2))*.62;  // trochoidal: ridges tighten, valleys stay broad
-  // slow diagonal tension across the pleats
-  z += .030*slack*vnoise(vec2(u*5.+v*3.4, v*2.6-u*2.+uTime*.05));
-#ifdef VEIL
-  z = z*.62 + .03*sin(u*17. + v*4. + uTime*.4) - .10;       // a lighter cloth: broader, softer folds, hanging behind
-#endif
-  z += .020*sin(v*5.5 + u*7. - uTime*.55)*(1.-v*.6);
-  vec2 d = vec2(x*e, v) - mix(uPointer, uPointer.yx, uPortrait);
-  d.x *= mix(uAspect, 1./uAspect, uPortrait);
-  float g = exp(-dot(d,d)*16.);
-  z += uStir*g*(.10 + .05*sin(length(d)*26. - uTime*5.));
-  x = x*e;
-  vec2 land = vec2(((x*1.06-.06)*2.-1.)*uAspect, v*2.3-1.15);
-  vec2 port = vec2((v*2.-1.)*uAspect*1.25, (x*1.06-.06)*2.-1.);
-  return vec3(mix(land, port, uPortrait), z*mix(1.5,1.15,uPortrait));
-}
-`;
-
-export const drapeVertex = /* glsl */ `
-varying vec2 vUv; varying vec3 vN, vT, vB, vP; varying float vZ;
-${drapeShape}
-void main(){
-  vUv = uv;
-  vec3 p = drapeAt(uv);
-  float h = .0016;
-  vec3 du = drapeAt(uv+vec2(h,0.)) - p, dv = drapeAt(uv+vec2(0.,h*2.)) - p;
-  vT = normalize(du); vB = normalize(dv);
-  vN = normalize(cross(du,dv)) * mix(1.,-1.,uPortrait);
-  vP = p; vZ = p.z;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.);
-}
-`;
-
-/** The second layer: sheer champagne organza. It is nearly clear face-on and gathers colour where the cloth turns away. */
-export const veilFragment = /* glsl */ `
-precision highp float;
-varying vec2 vUv; varying vec3 vN, vT, vB, vP; varying float vZ;
-uniform vec3 uGold; uniform vec2 uKey; uniform float uIn, uClose;
-void main(){
-  vec3 V = normalize(cameraPosition - vP), N = normalize(vN); if(dot(N,V)<0.) N = -N;
-  vec3 L = normalize(vec3(.62+uKey.x,.50+uKey.y,.66)), H = normalize(L+V);
-  float turn = pow(1.-max(0.,dot(N,V)),1.35), t = dot(normalize(vT),H);
-  float sheen = pow(max(0.,1.-t*t),48.)*max(0.,dot(N,L));
-  vec2 c = vUv*vec2(1150.,760.); float px = max(fwidth(c.x),fwidth(c.y));
-  float net = mix(1., .72+.56*(sin(c.x*3.1416)*.5+.5)*(sin(c.y*3.1416)*.5+.5), 1.-smoothstep(.4,1.2,px));
-  float edge = (1.-vUv.x)/.008, hem = 1.-smoothstep(.8,1.,edge);
-  vec3 col = mix(vec3(.62,.45,.36), vec3(.98,.86,.70), .35+.65*max(0.,dot(N,L))) + sheen*vec3(1.,.9,.74)*.55;
-  col = mix(col, uGold*(.55+1.3*max(0.,dot(N,L))+sheen), hem);
-  float a = (.10 + .50*turn + .22*sheen)*net;
-  a = mix(a, .92, hem)*smoothstep(0.,.25,uIn)*(1.-smoothstep(.55,.95,uClose));
-  gl_FragColor = vec4(col, a);
-  #include <colorspace_fragment>
-}
-`;
-
-/** Soft contact shadow the cloth throws on the photograph behind it. */
-export const shadowVertex = /* glsl */ `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy*2.,.9,1.); }`;
-export const shadowFragment = /* glsl */ `
-varying vec2 vUv;
-${drapeShape}
-void main(){
-  vec2 p = mix(vUv, vUv.yx, uPortrait);
-  float d = p.x - (drapeEdge(p.y)*1.06-.06);
-  float a = .62*exp(-max(d,0.)*9.) + .25*exp(-max(d,0.)*32.);
-  gl_FragColor = vec4(.055,.012,.026, a*uIn*(1.-uClose));
 }
 `;
 

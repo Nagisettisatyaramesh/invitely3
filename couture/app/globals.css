@@ -2,33 +2,38 @@
 
 /* =====================================================================
    Vastra Villa: the Digital Couture House
-   One serif, one sans. Colour comes from cloth: burgundy silk, ivory
-   ground, champagne used only where real zari would be.
+   A bright studio ground, so every colour comes from cloth. Maroon frames
+   the page, crimson marks what can be pressed, zari gold marks where you are.
    ===================================================================== */
 @theme {
-  --color-burgundy: #35121f;
-  --color-wine: #5c1a30;
-  --color-night: #1c0910;
-  --color-gold: #b99a68;
-  --color-gold-ink: #7d6238; /* champagne darkened until it is readable on ivory */
-  --color-ivory: #f3ebdd;
-  --color-cream: #faf6ee;
-  --color-rose: #b98589;
-  --color-rose-ink: #7e434a;
-  --color-ink: #252323;
-  --color-soft: #5f5550;
-  --color-line: rgb(37 35 35 / 0.16);
-  --font-serif: var(--font-bodoni), "Bodoni 72", Didot, serif;
-  --font-sans: var(--font-jost), "Futura", "Century Gothic", sans-serif;
+  --color-burgundy: #5b0f26;
+  --color-wine: #8e0f2b;
+  --color-night: #2a0712;
+  --color-gold: #f3b43c;
+  --color-gold-ink: #8a5a00; /* gold darkened until it is readable on white */
+  --color-crimson: #c3122f;
+  --color-ivory: #f4f6fb;
+  --color-cream: #ffffff;
+  --color-rose: #f2a0ab;
+  --color-rose-ink: #b3102c;
+  --color-ink: #1d1b20;
+  --color-soft: #5d5a66;
+  --color-line: rgb(29 27 32 / 0.14);
+  --font-serif: var(--font-tight), "Inter", system-ui, sans-serif; /* headings */
+  --font-poster: var(--font-anton), Impact, sans-serif;
+  --font-sans: var(--font-tight), "Inter", system-ui, sans-serif;
   --ease-silk: cubic-bezier(0.22, 0.8, 0.2, 1);
-  --breakpoint-nav: 70rem;
+  --breakpoint-nav: 68rem;
 }
 
-:root { --gut: clamp(20px, 4.4vw, 84px); --sec: clamp(88px, 12vw, 200px); --head: 76px; }
+:root { --gut: clamp(20px, 4.4vw, 84px); --sec: clamp(76px, 9vw, 150px); --head: 78px; }
 
 @layer base {
-html { background: var(--color-ivory); color: var(--color-ink); -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
-body { font-family: var(--font-sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+html { background: var(--color-ivory); color: var(--color-ink); -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; scroll-behavior: smooth; }
+[id] { scroll-margin-top: calc(var(--head) + 12px); }
+#home { scroll-margin-top: 0; }
+#look { scroll-margin-top: calc(var(--head) - var(--sec) + 20px); }
+body { font-family: var(--font-sans); font-size: 16.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
 ::selection { background: var(--color-burgundy); color: var(--color-ivory); }
 button, [role="button"], summary, label[for] { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
@@ -43,21 +48,26 @@ dialog { color: inherit; }
   .wrap { padding-inline: var(--gut); max-width: 1720px; margin-inline: auto; }
   .sec { padding-block: var(--sec); }
 
-  /* type: the optical size is held low so commas and hairlines survive on ordinary screens */
-  .display { font-family: var(--font-serif); font-weight: 400; font-size: clamp(3.1rem, 8.6vw, 9.6rem); line-height: 0.94; letter-spacing: -0.022em; font-variation-settings: "opsz" 40; }
-  .h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.6rem, 6vw, 6.4rem); line-height: 1; letter-spacing: -0.018em; font-variation-settings: "opsz" 28; }
-  .h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.1rem, 3.9vw, 4.1rem); line-height: 1.06; letter-spacing: -0.012em; font-variation-settings: "opsz" 22; }
-  .h3 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.45rem, 1.9vw, 2rem); line-height: 1.16; letter-spacing: -0.004em; font-variation-settings: "opsz" 14; }
+  /* type */
+  .display, .h1, .h2, .h3 { font-family: var(--font-serif); font-weight: 700; }
+  .display { font-size: clamp(2.7rem, 6.6vw, 7rem); line-height: 0.98; letter-spacing: -0.045em; }
+  .h1 { font-size: clamp(2.2rem, 4.5vw, 4.5rem); line-height: 1.03; letter-spacing: -0.04em; }
+  .h2 { font-size: clamp(1.75rem, 2.9vw, 2.9rem); line-height: 1.08; letter-spacing: -0.032em; }
+  .h3 { font-size: clamp(1.22rem, 1.45vw, 1.5rem); line-height: 1.2; letter-spacing: -0.018em; font-weight: 600; }
+  /* the second half of a headline is dipped in silk */
+  .dip { background: linear-gradient(92deg, #a80d2b, #cf2b2b 45%, #c9720f); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .on-dark .dip { background-image: linear-gradient(92deg, #ffd98a, #f3b43c); }
   .lead { font-size: clamp(1.1rem, 1.35vw, 1.4rem); line-height: 1.55; font-weight: 300; }
   .small { font-size: 0.9375rem; line-height: 1.5; }
   .num { font-variant-numeric: lining-nums tabular-nums; }
 
-  /* actions: a solid block, and a thread-underlined link */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.7em; min-height: 54px; padding: 0 34px; font-size: 1rem; letter-spacing: 0.02em; background: var(--color-burgundy); color: var(--color-cream); transition: background-color 0.35s, color 0.35s; text-align: center; }
+  /* actions: a crimson pill, and a thread-underlined link */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 50px; padding: 0 28px; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; border-radius: 999px; background: var(--color-crimson); color: #fff; box-shadow: 0 10px 24px -12px rgb(195 18 47 / 0.75); transition: background-color 0.35s, color 0.35s, transform 0.35s var(--ease-silk); text-align: center; }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
   .btn:hover:not(:disabled) { background: var(--color-wine); }
   .btn:disabled { background: transparent; color: var(--color-soft); box-shadow: inset 0 0 0 1px var(--color-line); }
-  .btn-ivory { background: var(--color-ivory); color: var(--color-burgundy); }
-  .btn-ivory:hover:not(:disabled) { background: #fff; }
+  .btn-ivory { background: #fff; color: var(--color-burgundy); box-shadow: none; }
+  .btn-ivory:hover:not(:disabled) { background: #ffe9bd; }
   .btn-ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
   .btn-ghost:hover:not(:disabled) { background: var(--color-burgundy); color: var(--color-cream); box-shadow: none; }
   .lnk { display: inline-block; padding-block: 8px; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 100% 1px no-repeat; transition: background-size 0.5s var(--ease-silk); }
@@ -66,15 +76,16 @@ dialog { color: inherit; }
   /* form fields */
   .field { display: grid; gap: 6px; }
   .field > span { font-size: 0.9375rem; }
-  .inp { width: 100%; min-height: 52px; padding: 12px 16px; background: var(--color-cream); border: 1px solid rgb(37 35 35 / 0.3); border-radius: 0; font: inherit; color: inherit; transition: border-color 0.2s; }
-  .inp:hover { border-color: rgb(37 35 35 / 0.55); }
-  .inp:focus { outline: 2px solid var(--color-burgundy); outline-offset: -1px; }
+  .inp { width: 100%; min-height: 52px; padding: 12px 16px; background: var(--color-cream); border: 1px solid rgb(29 27 32 / 0.3); border-radius: 14px; font: inherit; color: inherit; transition: border-color 0.2s; }
+  .inp:hover { border-color: rgb(29 27 32 / 0.55); }
+  .inp:focus { outline: 2px solid var(--color-crimson); outline-offset: -1px; }
   .inp[aria-invalid="true"] { border-color: #9b1c2e; }
   .err { color: #8f1a2b; font-size: 0.9375rem; }
 }
 
 /* photography: one grade for every frame, so mixed sources read as one campaign */
-.ph { position: relative; overflow: hidden; background: #e3d8c6; }
+.ph { position: relative; overflow: hidden; background: #e6e9f2; }
+.ph:not(.ph-full) { border-radius: 20px; }
 .ph img { object-fit: cover; }
 .ph-zoom img { transition: transform 1.4s var(--ease-silk); }
 @media (hover: hover) { .group:hover .ph-zoom img, a:hover > .ph-zoom img { transform: scale(1.045); } }
@@ -97,20 +108,54 @@ dialog { color: inherit; }
 
 .no-bar { scrollbar-width: none; }
 .no-bar::-webkit-scrollbar { display: none; }
-.skeleton { background: #e7ddcc; animation: breathe 1.8s ease-in-out infinite alternate; }
-@keyframes breathe { to { background: #efe6d7; } }
+.skeleton { background: #e6e9f2; animation: breathe 1.8s ease-in-out infinite alternate; }
+@keyframes breathe { to { background: #f1f3f9; } }
 
 .breathing { animation: breathing 0.7s ease-in-out infinite alternate; }
 @keyframes breathing { to { opacity: 0.45; } }
 /* moving between pages: the new one settles in, the header never blinks */
 .page-in { animation: fade 0.55s ease backwards; }
 
+/* ---------- the opening: a silk curtain is drawn up ---------- */
+.curtain { position: fixed; inset: -6vh -4vw auto; height: 124vh; z-index: 60; pointer-events: none; background: url(/studio/curtain.webp) 50% 100% / auto 100% repeat-x; transform-origin: 50% 0; animation: curtain 1.9s cubic-bezier(0.7, 0, 0.2, 1) 0.35s both; }
+.curtain-back { filter: brightness(0.62); scale: -1 1; background-position-x: 38%; animation-delay: 0.55s; }
+@keyframes curtain { 0% { transform: none; } 22% { transform: translateY(1.5%) scaleY(0.985); } 99% { transform: translateY(-112%) scaleY(1.12); visibility: visible; } 100% { transform: translateY(-112%); visibility: hidden; } }
+
+/* ---------- rails: cards fan into an arc as they cross the screen, driven by the scroll itself ---------- */
+.rail { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.rail.held { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fan > * { animation: fan linear both; animation-timeline: view(inline); }
+    .wheel > * { animation: wheel linear both; animation-timeline: view(inline); transform-origin: 50% 100%; }
+    .step > * { animation: step linear both; animation-timeline: view(inline); transform-origin: 50% 100%; }
+  }
+}
+@keyframes fan { 0% { transform: translateY(34px) rotate(5.5deg); } 50% { transform: none; } 100% { transform: translateY(34px) rotate(-5.5deg); } }
+@keyframes wheel { 0% { transform: perspective(1100px) rotateY(-38deg) scale(0.8); } 50% { transform: none; } 100% { transform: perspective(1100px) rotateY(38deg) scale(0.8); } }
+@keyframes step { 0% { transform: scale(0.76); } 50% { transform: none; } 100% { transform: scale(0.76); } }
+
+.run { animation: run var(--t, 60s) linear infinite; }
+.run-y { animation: run-y var(--t, 46s) linear infinite; }
+@keyframes run { to { transform: translateX(-50%); } }
+@keyframes run-y { to { transform: translateY(-50%); } }
+.paused .run, .paused .run-y, .hold:hover .run, .hold:focus-within .run { animation-play-state: paused; }
+
+.swing { transform-origin: 50% 0; animation: swing 1.5s ease-out both; }
+@keyframes swing { 0% { transform: rotate(0); } 18% { transform: rotate(4.5deg); } 42% { transform: rotate(-3deg); } 66% { transform: rotate(1.6deg); } 84% { transform: rotate(-0.7deg); } 100% { transform: rotate(0); } }
+.drift { animation: drift var(--t, 7s) ease-out both; }
+@keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.16) translateY(-2%); } }
+@keyframes fill { from { transform: scaleX(0); } }
+
 dialog[open].fade-in { animation-duration: 0.35s; }
-dialog::backdrop { background: rgb(28 9 16 / 0.55); animation: fade 0.35s ease both; }
+dialog::backdrop { background: rgb(42 7 18 / 0.55); animation: fade 0.35s ease both; }
 .drawer { position: fixed; inset: 0 0 0 auto; margin: 0; height: 100dvh; max-height: none; width: min(480px, 100vw); max-width: none; background: var(--color-cream); animation: slide-in 0.6s var(--ease-silk) both; overscroll-behavior: contain; }
 @keyframes slide-in { from { transform: translateX(100%); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .curtain { display: none; }
+  .run, .run-y { animation: none !important; }
 }
 @media print { .no-print { display: none !important; } html { background: #fff; } }

@@ -1,90 +1,64 @@
 "use client";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { cx } from "@/lib/format";
-import { use3D, useIdle, usePinProgress } from "@/lib/hooks";
+import { photoOf } from "@/lib/format";
+import { usePinProgress } from "@/lib/hooks";
 import type { Site } from "@/lib/types";
 import { Photo } from "../ui/Photo";
+import { Pic } from "../ui/Pic";
 
-const HeroSilk = dynamic(() => import("../three/HeroSilk"), { ssr: false });
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
+/* the catalogue ships with this picture; once the owner picks another in the back office, theirs fills the frame instead */
+const STOCK = "1618901185975";
+let drawn = false; // the curtain is for arriving, not for every return to the home page
 
-/**
- * The house signature: a length of burgundy silk is drawn across the campaign photograph.
- * It carries the headline, and scrolling draws it closed like a curtain before the next scene.
- * Without WebGL the photograph and a burgundy ground carry the same composition.
- */
+/** A silk curtain is drawn up on the shop, and scrolling walks in between the shelves. */
 export function Hero({ hero, tagline }: { hero: NonNullable<Site["content"]["hero"]>; tagline: string }) {
-  const box = useRef<HTMLElement>(null), copy = useRef<HTMLDivElement>(null), tag = useRef<HTMLParagraphElement>(null), live = useRef({ close: 0 });
-  const mode = use3D(), idle = useIdle(), scene = useRef<HTMLDivElement>(null);
-  // depth: the photograph leans a few pixels away from the pointer while the cloth, in front of it, leans towards it
-  useEffect(() => {
-    if (!matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
-    let raf = 0, x = 0, y = 0, tx = 0, ty = 0;
-    const run = () => {
-      x += (tx - x) * 0.05;
-      y += (ty - y) * 0.05;
-      if (scene.current) scene.current.style.translate = `${x.toFixed(2)}px ${y.toFixed(2)}px`;
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.1 ? requestAnimationFrame(run) : 0;
-    };
-    const move = (e: PointerEvent) => {
-      tx = (0.5 - e.clientX / innerWidth) * 22;
-      ty = (0.5 - e.clientY / innerHeight) * 12;
-      raf ||= requestAnimationFrame(run);
-    };
-    addEventListener("pointermove", move, { passive: true });
-    return () => {
-      removeEventListener("pointermove", move);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-  const [ready, setReady] = useState(false);
+  const box = useRef<HTMLElement>(null), back = useRef<HTMLDivElement>(null), who = useRef<HTMLDivElement>(null), copy = useRef<HTMLDivElement>(null), tag = useRef<HTMLParagraphElement>(null);
+  const [curtain] = useState(!drawn), own = hero.image && !hero.image.includes(STOCK);
+  useEffect(() => { drawn = true; }, []);
   usePinProgress(box, (p) => {
-    live.current.close = clamp(p / 0.62);
-    if (scene.current) scene.current.style.scale = String(1.045 + p * 0.06);
-    const out = clamp(p / 0.3), inn = clamp((p - 0.5) / 0.25);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const out = clamp(p / 0.38), inn = clamp((p - 0.5) / 0.25);
+    if (back.current) back.current.style.transform = `scale(${1.04 + p * 0.5})`;
+    if (who.current) who.current.style.transform = `translate3d(${p * 16}%,${p * 8}%,0) scale(${1 + p * 0.42})`;
     if (copy.current) {
       copy.current.style.opacity = String(1 - out);
-      copy.current.style.transform = `translateY(${-out * 46}px)`;
+      copy.current.style.transform = `translateY(${-out * 60}px)`;
       copy.current.style.visibility = out === 1 ? "hidden" : "";
     }
     if (tag.current) {
       tag.current.style.opacity = String(inn);
-      tag.current.style.transform = `translateY(${(1 - inn) * 30}px)`;
+      tag.current.style.transform = `translateY(${(1 - inn) * 40}px)`;
     }
   });
-
-  const silk = mode === "full" || mode === "still";
-  const words = (hero.headline ?? "The Art of Being Timeless.").split(" "), half = Math.ceil(words.length / 2) - (words.length > 4 ? 1 : 0);
-  const lines = [words.slice(0, half).join(" "), words.slice(half, -1).join(" "), words.at(-1)].filter(Boolean);
-
+  const words = (hero.headline ?? "The Art of Being Timeless.").split(" ");
   return (
-    <section ref={box} className={cx("on-dark relative bg-burgundy text-cream", mode !== "none" && "h-[190svh]")} aria-label="Introduction">
+    <section id="home" ref={box} className="on-dark relative h-[170svh] bg-night text-white motion-reduce:h-auto" aria-label="Introduction">
       <div className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden">
-        <div ref={scene} className="absolute inset-0 scale-[1.045]"><div className="dolly absolute inset-0">
-        <Photo src={hero.image} alt="A woman in a red silk saree with a gold zari border, seated against carved temple stone" focus={hero.focus} focusMobile={hero.focus_mobile} sizes="100vw" priority className="!absolute inset-0" imgClass="brightness-[0.9] saturate-[0.88]" />
-        </div></div>
-        {/* one warm light on the stone and the silk, cool wine in the shadows */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_68%_38%,rgb(246_205_150/0.5),transparent_70%),linear-gradient(200deg,transparent_45%,rgb(40_8_22/0.85))] mix-blend-soft-light" />
-        <div className={cx("absolute inset-0 bg-[linear-gradient(90deg,#35121f_6%,rgb(53_18_31/0.86)_34%,rgb(53_18_31/0.12)_62%,transparent)] transition-opacity duration-[1600ms] max-md:bg-[linear-gradient(0deg,#35121f_24%,rgb(53_18_31/0.82)_46%,transparent_74%)]", ready && "opacity-0")} />
-        {silk && idle && <HeroSilk live={live} still={mode === "still"} onReady={() => setReady(true)} />}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[linear-gradient(rgb(28_9_16/0.82),rgb(28_9_16/0.5)_45%,transparent)]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,rgb(40_10_22/0.72),rgb(40_10_22/0.4)_60%,transparent)] md:hidden" />
-        <div ref={copy} className="wrap relative flex h-full flex-col justify-end pb-[clamp(36px,8svh,96px)] will-change-transform md:justify-center md:pt-[var(--head)] md:pb-0">
-          <h1 className="display max-w-[8.5ch] text-[clamp(3.2rem,min(8.4vw,15.5svh),9.4rem)]">
-            {lines.map((l, i) => <span key={i} className="line"><span style={{ "--d": `${0.25 + i * 0.12}s` } as React.CSSProperties}>{l}</span></span>)}
-          </h1>
-          <p className="lead fade-in mt-6 max-w-[34ch] text-ivory/90 md:mt-8" style={{ "--d": "0.85s" } as React.CSSProperties}>{hero.text}</p>
-          <div className="fade-in mt-7 flex flex-wrap items-center gap-x-9 gap-y-3 md:mt-10" style={{ "--d": "1.05s" } as React.CSSProperties}>
+        <div ref={back} className="absolute inset-0 scale-[1.04] will-change-transform">
+          <Photo src={own ? hero.image : photoOf("1710440189404-e95fabead2a3")} alt={own ? "" : "Shelves stacked with rolled silk sarees in every colour"} focus={own ? hero.focus : "50% 66%"} focusMobile={own ? hero.focus_mobile : "60% 60%"} sizes="100vw" priority className="!absolute inset-0" />
+        </div>
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(42_7_18/0.86),rgb(42_7_18/0.5)_40%,transparent_72%),linear-gradient(0deg,rgb(42_7_18/0.7),transparent_45%)] max-md:bg-[linear-gradient(0deg,rgb(42_7_18/0.94)_12%,rgb(42_7_18/0.62)_44%,transparent_72%)]" />
+        {!own && (
+          <div ref={who} className="absolute top-[13svh] right-[7vw] bottom-[-34svh] aspect-[0.419] origin-[50%_30%] will-change-transform max-md:top-[11svh] max-md:right-[-4vw] max-md:bottom-[4svh] max-md:-z-0">
+            <Pic src="/studio/look/1609748340041.webp" alt="A woman in a mint organza saree with a woven gold border" fill priority sizes="(min-width:768px) 50vh, 60vw" className="object-contain object-bottom drop-shadow-[0_30px_40px_rgb(20_2_8/0.6)]" />
+          </div>
+        )}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(0deg,rgb(42_7_18/0.95)_22%,rgb(42_7_18/0.6)_60%,transparent)] md:hidden" />
+        <div ref={copy} className="wrap relative flex h-full flex-col justify-end pb-[clamp(72px,12svh,120px)] will-change-transform">
+          <h1 className="display max-w-[11ch] text-balance">{words.slice(0, -1).join(" ")} <span className="dip">{words.at(-1)}</span></h1>
+          <p className="lead mt-5 max-w-[44ch] text-white/90">{hero.text}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link href="#look" className="btn">Try the look</Link>
             <Link href={hero.cta_link ?? "/collections"} className="btn btn-ivory">{hero.cta ?? "Discover the Collection"}</Link>
-            <Link href={hero.cta2_link ?? "/our-story"} className="lnk">{hero.cta2 ?? "Explore Our Story"}</Link>
           </div>
         </div>
-        <p ref={tag} className="h1 pointer-events-none absolute inset-0 grid place-content-center px-[var(--gut)] text-center opacity-0" aria-hidden={mode === "none"}>
+        <p ref={tag} aria-hidden className="display pointer-events-none absolute inset-0 grid content-center px-[var(--gut)] text-center text-white opacity-0 [text-shadow:0_4px_40px_rgb(42_7_18/0.75)]">
           {tagline.split(/(?<=\.)\s/).map((t) => <span key={t} className="block">{t}</span>)}
         </p>
       </div>
+      {curtain && <div aria-hidden><div className="curtain curtain-back" /><div className="curtain" /></div>}
     </section>
   );
 }

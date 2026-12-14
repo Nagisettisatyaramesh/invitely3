@@ -59,7 +59,7 @@ export function BagPage() {
       {!lines ? !error && <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4"><CardSkeletons n={2} /></div> : (
         <div className="mt-6 grid gap-x-[clamp(40px,7vw,130px)] gap-y-10 lg:grid-cols-[1.5fr_1fr]">
           <ul>{lines.map((l) => <LineItem key={l.p.id} {...l} />)}</ul>
-          <aside className="self-start bg-[#e9dfcf] p-7 lg:sticky lg:top-24" aria-label="Order summary">
+          <aside className="self-start rounded-[24px] bg-white p-7 lg:sticky lg:top-24" aria-label="Order summary">
             <h2 className="h3">Summary</h2>
             <Coupon value={coupon} onChange={setCoupon} q={q} />
             {q ? <Totals q={q} /> : <div className="skeleton h-32" />}

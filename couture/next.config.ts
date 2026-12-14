@@ -9,7 +9,7 @@ const config: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
-    localPatterns: [{ pathname: "/uploads/**" }, { pathname: "/campaign/**" }],
+    localPatterns: [{ pathname: "/uploads/**" }, { pathname: "/campaign/**" }, { pathname: "/studio/**" }],
     qualities: [75, 82],
     minimumCacheTTL: 2678400
   },

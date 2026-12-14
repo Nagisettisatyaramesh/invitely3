@@ -26,7 +26,7 @@ function Pin() {
       } catch (x) { set({ bad: (x as Error).message }); }
     }}>
       <label htmlFor="pin">Check delivery to your PIN code</label>
-      <div className="mt-2 flex max-w-sm"><input id="pin" name="pin" className="inp num" inputMode="numeric" pattern="[1-9][0-9]{5}" maxLength={6} required placeholder="6 digits" title="A 6-digit PIN code" /><button className="btn btn-ghost min-h-0! px-6!" disabled={s.busy}>Check</button></div>
+      <div className="mt-2 flex max-w-sm gap-2"><input id="pin" name="pin" className="inp num" inputMode="numeric" pattern="[1-9][0-9]{5}" maxLength={6} required placeholder="6 digits" title="A 6-digit PIN code" /><button className="btn btn-ghost min-h-0! px-6!" disabled={s.busy}>Check</button></div>
       <p className={cx("mt-2 min-h-6", s.bad ? "err" : "text-soft")} role="status">{s.bad ?? s.ok}</p>
     </form>
   );
@@ -54,10 +54,10 @@ export function ProductView({ p, delivery }: { p: ProductDetail; delivery: Site[
   return (
     <>
       <div className="grid md:grid-cols-[1.28fr_1fr]">
-        <div className="md:sticky md:top-0 md:h-screen">
-          <Inspector p={p} shot={shot} onShot={setShot} priority className="h-[118vw] max-h-[76svh] md:h-full md:max-h-none" />
+        <div className="relative p-3 md:sticky md:top-0 md:h-screen md:pt-[calc(var(--head)+8px)] md:pl-[clamp(12px,2vw,28px)]">
+          <Inspector p={p} shot={shot} onShot={setShot} priority className="h-[118vw] rounded-[24px] max-h-[76svh] md:h-full md:max-h-none" />
           {p.photos.length > 1 && (
-            <ul className="no-bar flex gap-2 overflow-x-auto p-3 md:absolute md:top-16 md:left-0 md:flex-col" aria-label="Photographs">
+            <ul className="no-bar flex gap-2 overflow-x-auto p-3 md:absolute md:top-28 md:left-6 md:flex-col" aria-label="Photographs">
               {p.photos.map((x, i) => <li key={i}><button onClick={() => setShot(i)} aria-pressed={i === shot} aria-label={x.label ?? `Photograph ${i + 1}`} className={cx("relative block h-20 w-15 overflow-hidden outline-burgundy", i === shot && "outline-2")}><Pic src={x.url} alt="" fill sizes="60px" className="object-cover" /></button></li>)}
             </ul>
           )}
@@ -84,7 +84,7 @@ export function ProductView({ p, delivery }: { p: ProductDetail; delivery: Site[
             <div className="mt-3 flex flex-wrap gap-3">
               {p.stock > 1 && <Qty value={qty} max={p.stock} name={p.name} onChange={setQty} />}
               <AddButton p={p} qty={qty} className="btn min-w-48 flex-1" />
-              <WishButton p={p} className="size-[54px] shadow-[inset_0_0_0_1px_var(--color-line)]" />
+              <WishButton p={p} className="size-[50px]! rounded-full bg-white" />
             </div>
             {p.stock > 0 && <AddButton p={p} qty={qty} go className="btn btn-ghost mt-3 w-full" />}
           </div>

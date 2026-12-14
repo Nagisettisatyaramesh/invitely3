@@ -9,7 +9,7 @@ type Note = { text: string; action?: { label: string; run: () => void }; key: nu
 
 type Shop = {
   ready: boolean;
-  bag: Line[]; count: number; add: (p: Product, qty?: number, quiet?: boolean) => boolean; setQty: (id: number, qty: number) => void; remove: (id: number) => void; clear: () => void;
+  bag: Line[]; count: number; add: (p: Product, qty?: number, quiet?: boolean) => boolean; addAll: (ps: Product[]) => number; setQty: (id: number, qty: number) => void; remove: (id: number) => void; clear: () => void;
   wish: number[]; toggleWish: (p: Pick<Product, "id" | "name">) => void;
   recent: number[]; seen: (id: number) => void;
   user: Customer | null; setUser: (c: Customer | null) => void; signOut: () => Promise<void>; refreshUser: () => Promise<Customer | null>;
@@ -129,6 +129,23 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         setQuick(null);
         if (!quiet) open("bag");
         return true;
+      },
+      /** Several sarees in one go. Returns how many could really be added. */
+      addAll: (ps) => {
+        const next = bag.map((l) => ({ ...l }));
+        let n = 0;
+        for (const p of ps) {
+          const l = next.find((x) => x.id === p.id);
+          if ((l?.qty ?? 0) >= p.stock) continue;
+          if (l) l.qty++;
+          else next.push({ id: p.id, qty: 1 });
+          n++;
+        }
+        if (n) {
+          putBag(next);
+          open("bag");
+        }
+        return n;
       },
       setQty: (id, qty) => putBag(bag.map((l) => (l.id === id ? { ...l, qty: Math.max(1, qty) } : l))),
       remove: (id) => putBag(bag.filter((l) => l.id !== id)),

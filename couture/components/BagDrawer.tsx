@@ -34,7 +34,7 @@ export function useBag() {
 export function Qty({ value, max, name, onChange }: { value: number; max: number; name: string; onChange: (n: number) => void }) {
   const b = "grid size-11 place-items-center text-lg disabled:opacity-35";
   return (
-    <div className="inline-flex items-center border border-line" role="group" aria-label={`Quantity of ${name}`}>
+    <div className="inline-flex items-center rounded-full border border-line bg-white px-1" role="group" aria-label={`Quantity of ${name}`}>
       <button className={b} disabled={value <= 1} onClick={() => onChange(value - 1)} aria-label="One fewer">−</button>
       <span className="min-w-6 text-center num" aria-live="polite">{value}</span>
       <button className={b} disabled={value >= max} onClick={() => onChange(value + 1)} aria-label="One more">+</button>
@@ -95,8 +95,8 @@ export function BagDrawer({ freeAbove }: { freeAbove: number | null }) {
 export function Toast() {
   const { note } = useShop();
   return (
-    <div className="pointer-events-none fixed inset-x-4 bottom-6 z-50 flex justify-center" role="status" aria-live="polite">
-      {note && <div key={note.key} className="fade-in pointer-events-auto flex max-w-xl items-center gap-5 bg-night px-6 py-4 text-cream">{note.text}{note.action && <button className="lnk shrink-0" onClick={note.action.run}>{note.action.label}</button>}</div>}
+    <div className="pointer-events-none fixed inset-x-4 bottom-14 z-50 flex justify-center" role="status" aria-live="polite">
+      {note && <div key={note.key} className="fade-in pointer-events-auto flex max-w-xl items-center gap-5 rounded-[28px] bg-night px-7 py-3.5 text-cream">{note.text}{note.action && <button className="lnk shrink-0" onClick={note.action.run}>{note.action.label}</button>}</div>}
     </div>
   );
 }

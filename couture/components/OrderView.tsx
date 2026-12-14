@@ -48,7 +48,7 @@ export function OrderView({ o, phone, cfg, reload }: { o: Order; phone: string; 
         </ul>
         {o.history.length > 0 && <details className="border-y border-line"><summary className="flex min-h-14 items-center">Order history</summary><ul className="grid gap-2 pb-5 text-soft">{o.history.map((x, i) => <li key={i}>{day(x.created_at)}: {STATUS[x.status] ?? x.status}{x.note ? `. ${x.note}` : ""}</li>)}</ul></details>}
       </div>
-      <aside className="self-start bg-[#e9dfcf] p-7">
+      <aside className="self-start rounded-[24px] bg-white p-7">
         <h2 className="h3">Details</h2>
         <address className="mt-4 not-italic">{o.ship_name}<br />{[o.ship_line1, o.ship_line2].filter(Boolean).join(", ")}<br />{o.ship_city}, {o.ship_state} <span className="num">{o.ship_pincode}</span></address>
         <dl className="mt-5 border-t border-line pt-4">

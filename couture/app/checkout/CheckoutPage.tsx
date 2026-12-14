@@ -16,7 +16,7 @@ import type { Address, Customer } from "@/lib/types";
 import { Coupon, Totals, useQuote } from "../bag/BagPage";
 
 const Choice = ({ name, on, set, title, text, right, disabled }: { name: string; on: boolean; set: () => void; title: string; text?: string; right?: string; disabled?: boolean }) => (
-  <label className={cx("flex min-h-[68px] items-center gap-4 border px-5 py-3", on ? "border-burgundy bg-cream shadow-[inset_0_0_0_1px_var(--color-burgundy)]" : "border-line", disabled ? "opacity-55" : "cursor-pointer")}>
+  <label className={cx("flex min-h-[68px] items-center gap-4 rounded-2xl border px-5 py-3", on ? "border-burgundy bg-cream shadow-[inset_0_0_0_1px_var(--color-burgundy)]" : "border-line", disabled ? "opacity-55" : "cursor-pointer")}>
     <input type="radio" name={name} className="size-5 accent-burgundy" checked={on} onChange={set} disabled={disabled} />
     <span className="flex-1"><span className="block">{title}</span>{text && <span className="small block text-soft">{text}</span>}</span>{right && <span className="num">{right}</span>}
   </label>
@@ -116,7 +116,7 @@ export function CheckoutPage() {
             {gst && <label className="field mt-2 max-w-sm"><span>GSTIN</span><input name="gstin" className="inp uppercase" maxLength={15} required pattern="[0-9A-Za-z]{15}" title="A 15-character GSTIN" /></label>}
           </div>
         </div>
-        <aside className="self-start bg-[#e9dfcf] p-7 lg:sticky lg:top-24" aria-label="Your order">
+        <aside className="self-start rounded-[24px] bg-white p-7 lg:sticky lg:top-24" aria-label="Your order">
           <h2 className="h3">Your order</h2>
           <ul className="my-4 grid gap-4">
             {lines?.map(({ p, qty }) => <li key={p.id} className="grid grid-cols-[60px_1fr_auto] gap-4"><Photo src={p.photos[0]?.url} alt="" focus={p.focus.split(" ")[0] + " 25%"} sizes="60px" className="aspect-[3/4]" /><div><p className="leading-snug">{p.name}</p><p className="small text-soft">{p.stock < 1 ? <span className="err">Sold out</span> : `Quantity ${qty}`}</p></div><span className="num">{inr(p.price * qty)}</span></li>) ?? <li className="skeleton h-20" />}

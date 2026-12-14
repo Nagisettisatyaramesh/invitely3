@@ -70,7 +70,7 @@ export default function ModelViewer({ url, name, fallback }: { url: string; name
   const l = LIGHT[light], chip = "min-h-11 px-4 transition-colors", look = (v: View) => setView({ name: v, n: view.n + 1 }), by = (f: number) => setZoom({ by: f, n: zoom.n + 1 });
   return (
     <Catch fallback={fallback}>
-      <div className={cx("relative h-full transition-colors duration-700", light === "Evening" ? "bg-[#4a2530]" : "bg-[#e3d8c6]")}>
+      <div className={cx("relative h-full transition-colors duration-700", light === "Evening" ? "bg-[#4a2530]" : "bg-[#e6e9f2]")}>
         <Canvas frameloop="demand" dpr={[1, 2]} camera={{ fov: 34 }} role="img" aria-label={`3D model of ${name}. Drag to rotate.`} gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping }}>
           <hemisphereLight args={[l.sky, l.floor, l.hemi]} />
           <ambientLight intensity={0.35} />

@@ -29,7 +29,7 @@ export function Inspector(props: Props) {
   return (
     <>
       <Bench {...props} onFull={props.mini ? undefined : () => setFull(true)} paused={full} />
-      <Dialog open={full} onClose={() => setFull(false)} label={`${props.p.name}, full screen`} className="fade-in m-0 h-[100dvh] max-h-none w-screen max-w-none bg-[#e3d8c6]">
+      <Dialog open={full} onClose={() => setFull(false)} label={`${props.p.name}, full screen`} className="fade-in m-0 h-[100dvh] max-h-none w-screen max-w-none bg-[#e6e9f2]">
         <Bench {...props} className="h-full" whole onFull={() => setFull(false)} />
       </Dialog>
     </>
@@ -108,16 +108,16 @@ function Bench({ p, shot = 0, onShot, className, priority, whole, onFull, paused
         className={cx("fade-in", !held && "transition-transform duration-700 ease-silk", whole && "object-contain!")} style={{ objectPosition: whole ? "50% 50%" : p.focus.split(" ")[0] + " 30%", transform: `scale(${z.k})`, transformOrigin: `${z.x}% ${z.y}%` }} />
     </div>
   );
-  const tool = "grid size-11 place-items-center bg-cream/92 transition-colors hover:bg-white disabled:opacity-40";
+  const tool = "grid size-11 place-items-center rounded-full bg-cream/92 transition-colors hover:bg-white disabled:opacity-40";
   return (
-    <div className={cx("relative overflow-hidden bg-[#e3d8c6]", className)}>
+    <div className={cx("relative overflow-hidden bg-[#e6e9f2]", className)}>
       {in3D ? !paused && <ModelViewer url={p.modelUrl!} name={p.name} fallback={picture} /> : picture}
       {can3D && (
         <div className="absolute top-3 left-3 flex gap-px">
           {([["3D", true], ["Photograph", false]] as const).map(([t, v]) => <button key={t} className={cx("min-h-11 px-4", three === v ? "bg-burgundy text-cream" : "bg-cream/92")} aria-pressed={three === v} onClick={() => setThree(v)}>{t}</button>)}
         </div>
       )}
-      <div className="absolute top-3 right-3 grid gap-px" role="group" aria-label="Inspection tools">
+      <div className="absolute top-3 right-3 grid gap-1.5" role="group" aria-label="Inspection tools">
         {onFull && <button className={tool} onClick={onFull} aria-label={whole ? "Close full screen" : "Full screen"}>{whole ? <CloseIcon /> : <ExpandIcon />}</button>}
         {!in3D && src && (
           <>
@@ -129,10 +129,10 @@ function Bench({ p, shot = 0, onShot, className, priority, whole, onFull, paused
       </div>
       {!in3D && parts.length > 0 && (
         <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-wrap items-end justify-between gap-2">
-          <div className="pointer-events-auto flex gap-px" role="group" aria-label="Look at">
-            {parts.map(([k, label]) => <button key={k} aria-pressed={part === k} className={cx("min-h-11 px-4 transition-colors", part === k ? "bg-burgundy text-cream" : "bg-cream/92 hover:bg-white")} onClick={() => (part === k ? reset() : focusOn(k))}>{label}</button>)}
+          <div className="pointer-events-auto flex gap-1.5" role="group" aria-label="Look at">
+            {parts.map(([k, label]) => <button key={k} aria-pressed={part === k} className={cx("min-h-11 rounded-full px-4 transition-colors", part === k ? "bg-burgundy text-cream" : "bg-cream/92 hover:bg-white")} onClick={() => (part === k ? reset() : focusOn(k))}>{label}</button>)}
           </div>
-          {part && fact(p, part) && <p className="fade-in bg-cream/92 px-4 py-2.5" role="status">{fact(p, part)}</p>}
+          {part && fact(p, part) && <p className="fade-in rounded-full bg-cream/92 px-4 py-2.5" role="status">{fact(p, part)}</p>}
         </div>
       )}
     </div>

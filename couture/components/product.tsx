@@ -7,7 +7,7 @@ import { cx, inr, off } from "@/lib/format";
 import { useLines, useShop } from "@/lib/shop";
 import type { Product } from "@/lib/types";
 import { Dialog } from "./ui/Dialog";
-import { CheckIcon, CloseIcon, HeartIcon } from "./ui/icons";
+import { CheckIcon, CloseIcon, HeartIcon, PlusIcon } from "./ui/icons";
 import { Photo } from "./ui/Photo";
 
 export function Price({ p, className }: { p: Pick<Product, "price" | "mrp">; className?: string }) {
@@ -35,7 +35,7 @@ export function WishButton({ p, className }: { p: Pick<Product, "id" | "name">; 
  * Adds to the bag after confirming the live stock, so the button can honestly say it is checking, that it
  * worked, or why it did not. With `go` it continues straight to checkout (Buy now).
  */
-export function AddButton({ p, qty = 1, go, className, label }: { p: Product; qty?: number; go?: boolean; className?: string; label?: string }) {
+export function AddButton({ p, qty = 1, go, className, label, icon }: { p: Product; qty?: number; go?: boolean; className?: string; label?: string; icon?: boolean }) {
   const shop = useShop(), router = useRouter(), [s, set] = useState<"" | "busy" | "done" | "sold">("");
   const live = useRef(true), t = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => {
@@ -66,6 +66,12 @@ export function AddButton({ p, qty = 1, go, className, label }: { p: Product; qt
     set(next);
     if (next === "done") t.current = setTimeout(() => set(""), 1800);
   };
+  if (icon)
+    return (
+      <button className={className} disabled={sold} aria-busy={s === "busy"} onClick={run} aria-label={sold ? `${p.name} is sold out` : `${text}, ${p.name}`}>
+        {sold ? <CloseIcon className="size-5" /> : s === "done" ? <CheckIcon className="fade-in size-5" /> : <PlusIcon className={cx("size-5", s === "busy" && "breathing")} />}
+      </button>
+    );
   return (
     <button className={className} disabled={sold} aria-busy={s === "busy"} onClick={run}>
       {sold ? "Sold out" : s === "busy" ? <span className="breathing">{go ? "One moment" : "Adding"}</span> : s === "done" && !go ? <span className="fade-in inline-flex items-center gap-2"><CheckIcon className="size-5" />Added</span> : text}
@@ -116,7 +122,7 @@ export const CardSkeletons = ({ n = 4 }: { n?: number }) => Array.from({ length:
 export function QuickView() {
   const { quick: p, setQuick } = useShop(), router = useRouter();
   return (
-    <Dialog open={Boolean(p)} onClose={() => setQuick(null)} label={p ? `Quick view of ${p.name}` : "Quick view"} className="fade-in m-auto w-[min(1040px,calc(100vw-32px))] max-w-none bg-cream">
+    <Dialog open={Boolean(p)} onClose={() => setQuick(null)} label={p ? `Quick view of ${p.name}` : "Quick view"} className="fade-in m-auto w-[min(1040px,calc(100vw-32px))] max-w-none overflow-hidden rounded-[28px] bg-cream">
       {p && (
         <div className="relative grid md:grid-cols-2">
           <button className="absolute top-2 right-2 z-10 grid size-11 place-items-center rounded-full bg-cream/85" onClick={() => setQuick(null)} aria-label="Close"><CloseIcon /></button>
@@ -130,7 +136,7 @@ export function QuickView() {
             <p className="mt-5 text-rose-ink">{stockNote(p)}</p>
             <div className="mt-6 flex gap-3">
               <AddButton p={p} className="btn flex-1" />
-              <WishButton p={p} className="size-[54px] shadow-[inset_0_0_0_1px_var(--color-line)]" />
+              <WishButton p={p} className="size-[50px]! rounded-full bg-ivory" />
             </div>
             <button className="lnk mt-4 self-start" onClick={() => { setQuick(null); router.push(`/saree/${p.slug}`); }}>View full details</button>
           </div>
