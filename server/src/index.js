@@ -1,4 +1,4 @@
-// Vastra Villa server: serves the storefront, the admin panel (/admin) and the JSON API (/api).
+// Vastraa Villa server: serves the storefront, the admin panel (/admin) and the JSON API (/api).
 require("dotenv").config({ path: require("path").join(__dirname, "..", ".env") });
 const path = require("path");
 const express = require("express");
@@ -80,5 +80,5 @@ app.use((err, req, res, next) => {
 app.use((req, res) => res.status(404).send("Not found"));
 
 const PORT = Number(process.env.PORT) || 4000;
-app.listen(PORT, () => console.log(`Vastra Villa running at http://localhost:${PORT}  (admin: http://localhost:${PORT}/admin)`));
+app.listen(PORT, () => console.log(`Vastraa Villa running at http://localhost:${PORT}  (admin: http://localhost:${PORT}/admin)`));
 module.exports = app;

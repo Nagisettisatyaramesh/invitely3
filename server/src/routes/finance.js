@@ -315,7 +315,7 @@ r.put("/marketplace/sellers/:id(\\d+)", staff("marketplace.manage"), h(async (re
   const v = await tx(async (c) => {
     const v = await update(c, "vendors", req.params.id, d);
     if (d.seller_status) await c.query("UPDATE users SET is_active = $2 WHERE vendor_id = $1", [v.id, d.seller_status === "approved"]);
-    if (d.seller_status) await notify(c, { channel: "email", recipient: v.email, event: `seller_${d.seller_status}`, message: `Vastra Villa marketplace: your seller account is ${d.seller_status}.` });
+    if (d.seller_status) await notify(c, { channel: "email", recipient: v.email, event: `seller_${d.seller_status}`, message: `Vastraa Villa marketplace: your seller account is ${d.seller_status}.` });
     return v;
   });
   await log(req, "update", "seller", v.id, d);

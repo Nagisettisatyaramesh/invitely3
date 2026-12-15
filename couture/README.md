@@ -1,4 +1,4 @@
-# Vastra Villa: the digital couture house
+# Vastraa Villa: the digital couture house
 
 Next.js storefront (`couture/`) in front of the Express and PostgreSQL API (`server/`) and the back office (`admin/`).
 The earlier static storefront at the repository root is separate and unchanged in role.

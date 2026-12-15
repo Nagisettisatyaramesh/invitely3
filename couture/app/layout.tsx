@@ -16,9 +16,9 @@ const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton
 export const viewport: Viewport = { themeColor: "#5b0f26", width: "device-width", initialScale: 1 };
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Vastra Villa | The Digital Couture House", template: "%s | Vastra Villa" },
+  title: { default: "Vastraa Villa | The Digital Couture House", template: "%s | Vastraa Villa" },
   description: "Silk and handloom sarees from India's weaving towns. Woven in tradition, designed for tomorrow.",
-  openGraph: { siteName: "Vastra Villa", type: "website", locale: "en_IN" },
+  openGraph: { siteName: "Vastraa Villa", type: "website", locale: "en_IN" },
   twitter: { card: "summary_large_image" }
 };
 

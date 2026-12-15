@@ -37,7 +37,7 @@ function loadCatalogue() {
     // locations: one shop, a godown, and the upcoming exhibitions
     const W = loadCatalogue();
     await db.query(`INSERT INTO locations(code, name, type, city, state) VALUES
-      ('SHOP', 'Vastra Villa Store', 'shop', '[City]', 'Telangana'),
+      ('SHOP', 'Vastraa Villa Store', 'shop', '[City]', 'Telangana'),
       ('GODOWN', 'Main Godown', 'godown', '[City]', 'Telangana'),
       ('DAMAGED', 'Damaged goods', 'warehouse', '[City]', 'Telangana') ON CONFLICT (code) DO NOTHING`);
     const months = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
@@ -61,7 +61,7 @@ function loadCatalogue() {
 
     // settings
     const settings = {
-      store: { name: "Vastra Villa", legal_name: "Vastra Villa Saree House", gstin: process.env.STORE_GSTIN || "", state: process.env.STORE_STATE || "Telangana", address: "[Store address], [City], [State] – [PIN]", phone: "+91 00000 00000", email: "hello@vastravilla.example" },
+      store: { name: "Vastraa Villa", legal_name: "Vastraa Villa Saree House", gstin: process.env.STORE_GSTIN || "", state: process.env.STORE_STATE || "Telangana", address: "[Store address], [City], [State] – [PIN]", phone: "+91 00000 00000", email: "hello@vastravilla.example" },
       invoice: { prefix: "INV", terms: "Goods once sold can be exchanged within 7 days with tags intact. Subject to local jurisdiction." },
       loyalty: { points_per_100: 1, rupee_per_point: 1, tiers: { Gold: 50000, Heritage: 150000 } },
       cod_limit: 50000, cod_fee: 49, free_shipping_above: 2999
@@ -101,7 +101,7 @@ function loadCatalogue() {
       const cost = Math.round(p.price * 0.62), wholesale = Math.round(p.price * 0.82);
       const { rows } = await db.query(`INSERT INTO products(sku, barcode, name, category_id, brand, fabric, technique, zari, pattern, occasion, color, blouse_piece,
           description, care, hsn_code, gst_rate, cost_price, wholesale_price, mrp, price, status, tags, meta, vendor_id)
-        VALUES ($1,$2,$3,$4,'Vastra Villa',$5,$6,$7,$8,$9,$10,'Unstitched, 0.8 m, attached',$11,$12,$13,5,$14,$15,$16,$17,$18,$19,$20,$21) RETURNING id`,
+        VALUES ($1,$2,$3,$4,'Vastraa Villa',$5,$6,$7,$8,$9,$10,'Unstitched, 0.8 m, attached',$11,$12,$13,5,$14,$15,$16,$17,$18,$19,$20,$21) RETURNING id`,
         [p.code, ean13(200000000000 + p.id), p.name, cat[p.cat], p.fabric, p.technique, p.zari, p.motif, p.occasion, p.color, p.blurb,
          /Cotton|Linen/.test(p.fabric) ? "Gentle hand-wash in cold water; dry in shade." : care,
          /Cotton/.test(p.fabric) ? "5208" : "5007", cost, wholesale, p.mrp, p.price, p.stock > 0 ? "published" : "out_of_stock", p.tags,

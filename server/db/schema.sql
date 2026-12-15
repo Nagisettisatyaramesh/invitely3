@@ -1,4 +1,4 @@
--- Vastra Villa — PostgreSQL schema
+-- Vastraa Villa — PostgreSQL schema
 -- Covers: access control, locations (shop / godown / exhibitions), catalogue, inventory, barcodes,
 -- vendors & purchasing, customers (retail + B2B retailers), pricing & offers, orders / POS / invoices,
 -- returns (incl. damaged), delivery, notifications, accounting ledger and marketplace settlements.

@@ -121,7 +121,7 @@ r.post("/refunds/:id(\\d+)/process", staff("orders.write"), h(async (req, res) =
     await post(c, { party_type: "customer", party_id: o.customer_id, ref_type: "refund", ref_id: o.no, narration: `Refund ${reference}`,
       lines: [{ account: "receivable", debit: f.amount, party: true }, { account: "bank", credit: f.amount }] });
     const cu = o.customer_id ? (await c.query("SELECT * FROM customers WHERE id = $1", [o.customer_id])).rows[0] : null;
-    await notifyCustomer(c, cu, "refund_processed", `Vastra Villa: your refund of ₹${f.amount.toLocaleString("en-IN")} for order ${o.no} has been processed.`, { order_no: o.no });
+    await notifyCustomer(c, cu, "refund_processed", `Vastraa Villa: your refund of ₹${f.amount.toLocaleString("en-IN")} for order ${o.no} has been processed.`, { order_no: o.no });
     return { ok: true, reference };
   });
   await log(req, "process", "refund", req.params.id, out);

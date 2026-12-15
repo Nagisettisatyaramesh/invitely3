@@ -56,7 +56,7 @@
     if (tab === "overview") box.innerHTML = `<div class="kpis"><div class="card kpi"><div class="k">Sales</div><div class="v">${inr(s.sales)}</div><div class="s">${s.orders} orders · ${s.pieces} pcs</div></div>
       <div class="card kpi"><div class="k">Live sarees</div><div class="v">${s.products.live}</div><div class="s">${s.products.pending} awaiting approval</div></div>
       <div class="card kpi"><div class="k">Paid out</div><div class="v">${inr(s.payouts.paid)}</div></div><div class="card kpi"><div class="k">Payout pending</div><div class="v">${inr(s.payouts.pending)}</div></div></div>
-      <div class="card pad"><p style="margin:0">List sarees under <b>My sarees</b>. Each listing is reviewed by Vastra Villa before it goes live. Payouts are settled for delivered orders, less commission.</p></div>`;
+      <div class="card pad"><p style="margin:0">List sarees under <b>My sarees</b>. Each listing is reviewed by Vastraa Villa before it goes live. Payouts are settled for delivered orders, less commission.</p></div>`;
     if (tab === "products") {
       const rows = await VV.get("/seller/products");
       box.innerHTML = `<div class="card">${VV.table(rows, [{ k: "name", label: "Saree", f: (r) => `<b>${esc(r.name)}</b><div class="muted small">${esc(r.sku)}</div>` }, { k: "category", label: "Category" }, VV.money("mrp", "MRP"), VV.money("price", "Price"),
@@ -81,7 +81,7 @@
     }
   } });
 
-  VV.sellerRegister = () => VV.formModal({ title: "Sell on Vastra Villa", size: "wide", cols: "g3", saveLabel: "Submit application", fields: [
+  VV.sellerRegister = () => VV.formModal({ title: "Sell on Vastraa Villa", size: "wide", cols: "g3", saveLabel: "Submit application", fields: [
     { k: "business_name", label: "Business name", req: true }, { k: "name", label: "Your name", req: true }, { k: "phone", label: "Mobile", req: true }, { k: "email", label: "Email (your login)", type: "email", req: true }, { k: "password", label: "Password (10+ characters)", type: "password", req: true },
     { k: "gstin", label: "GSTIN" }, { k: "pan", label: "PAN" }, { k: "city", label: "City" }, { k: "state", label: "State" }, { type: "section", label: "Payout account" }, { k: "bank_name", label: "Bank" }, { k: "bank_account", label: "Account number" }, { k: "ifsc", label: "IFSC" }, { k: "upi_id", label: "UPI ID" }],
     onSave: async (v) => { const r = await VV.post("/sellers/register", v); VV.toast(r.message, "ok"); } });

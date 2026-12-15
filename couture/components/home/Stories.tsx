@@ -87,7 +87,7 @@ function Viewer({ list, at, set }: { list: Story[]; at: number; set: (i: number 
             ))}
           </div>
           <div className="absolute inset-x-3 top-7 flex items-center justify-between">
-            <span className="pl-1 text-[0.95rem] font-semibold">Vastra Villa <span className="font-normal text-white/80">{s.p.category}</span></span>
+            <span className="pl-1 text-[0.95rem] font-semibold">Vastraa Villa <span className="font-normal text-white/80">{s.p.category}</span></span>
             <span className="flex">
               <button className="grid size-11 place-items-center" onClick={() => setStill(!still)} aria-label={still ? "Play" : "Pause"}>{still ? <Play className="size-5" /> : <Pause className="size-5" />}</button>
               <button className="grid size-11 place-items-center" onClick={() => set(null)} aria-label="Close stories"><CloseIcon /></button>

@@ -18,7 +18,7 @@ import { inr } from "@/lib/format";
 const TAGLINE = "Woven in Tradition. Designed for Tomorrow.";
 export async function generateMetadata(): Promise<Metadata> {
   const { content } = await getSite();
-  return { alternates: { canonical: "/" }, openGraph: { title: "Vastra Villa | The Digital Couture House", description: TAGLINE, url: "/", images: content.hero?.image ? [`${content.hero.image}${content.hero.image.includes("unsplash") ? "?w=1200&h=630&fit=crop&q=80" : ""}`] : [] } };
+  return { alternates: { canonical: "/" }, openGraph: { title: "Vastraa Villa | The Digital Couture House", description: TAGLINE, url: "/", images: content.hero?.image ? [`${content.hero.image}${content.hero.image.includes("unsplash") ? "?w=1200&h=630&fit=crop&q=80" : ""}`] : [] } };
 }
 
 type News = [label: string, text: string, href: string];

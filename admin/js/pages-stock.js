@@ -28,7 +28,7 @@
     const fields = await productFields();
     const locs = await VV.locOptions(["shop", "godown"]);
     const extra = p ? "" : `<div class="span-all"><h3 style="margin-top:6px">Opening stock</h3><div class="grid g3" style="margin-top:8px">${locs.map(([id, n]) => `<label class="f">${esc(n)} <input class="inp" type="number" min="0" data-open="${id}" value="0"></label>`).join("")}</div></div>`;
-    VV.formModal({ title: p ? `Edit ${p.name}` : "New product", size: "wide", cols: "g3", fields, data: p || { status: "draft", gst_rate: 5, hsn_code: "5007", brand: "Vastra Villa" }, extra,
+    VV.formModal({ title: p ? `Edit ${p.name}` : "New product", size: "wide", cols: "g3", fields, data: p || { status: "draft", gst_rate: 5, hsn_code: "5007", brand: "Vastraa Villa" }, extra,
       onSave: async (v, el) => {
         if (!v.slug) delete v.slug;
         if (v.price > v.mrp) throw new Error("Retail price can't be more than MRP");
@@ -206,7 +206,7 @@
     if (!ids.length) return VV.toast("No products selected");
     try {
       const rows = await VV.get("/admin/barcodes/labels?ids=" + ids.join(","));
-      const store = (await VV.lookup("settings")).store || { name: "Vastra Villa" };
+      const store = (await VV.lookup("settings")).store || { name: "Vastraa Villa" };
       const one = (p) => `<div class="label"><div class="ln">${esc(store.name.toUpperCase())}</div><div class="nm">${esc(p.name)}</div><div class="muted" style="font-size:8px">${esc(p.sku)} · ${esc(p.fabric || "")} ${p.color ? "· " + esc(p.color) : ""}</div>
         <div class="bc"><div class="grow">${VV.barcodeSvg(p.barcode, { height: 46 })}</div><div class="qr">${VV.qrSvg(location.origin + "/product.html?code=" + encodeURIComponent(p.sku), 2)}</div></div>
         <div class="pr"><span>MRP ${inr(p.mrp)}<br><small>Incl. of all taxes</small></span><b>${inr(p.price)}</b></div></div>`;
@@ -231,7 +231,7 @@
     el.querySelector("#bPrint").onclick = async () => {
       if (!sel.size) return VV.toast("Add sarees first");
       const rows = await VV.get("/admin/barcodes/labels?ids=" + [...sel.keys()].join(","));
-      const store = (await VV.lookup("settings")).store || { name: "Vastra Villa" };
+      const store = (await VV.lookup("settings")).store || { name: "Vastraa Villa" };
       const one = (p) => `<div class="label"><div class="ln">${esc(store.name.toUpperCase())}</div><div class="nm">${esc(p.name)}</div><div style="font-size:8px">${esc(p.sku)} · ${esc(p.fabric || "")}</div>
         <div class="bc"><div class="grow">${VV.barcodeSvg(p.barcode, { height: 46 })}</div><div class="qr">${VV.qrSvg(location.origin + "/product.html?code=" + encodeURIComponent(p.sku), 2)}</div></div>
         <div class="pr"><span>MRP ${inr(p.mrp)}<br><small>Incl. of all taxes</small></span><b>${inr(p.price)}</b></div></div>`;
@@ -409,7 +409,7 @@
         const $ = (s) => m.querySelector(s);
         $("#poPrint").onclick = async () => {
           const store = (await VV.lookup("settings")).store || {};
-          VV.print(`<div class="invoice"><div class="head"><div><h1>${esc(store.name || "Vastra Villa")}</h1><div>${esc(store.address || "")}</div><div>GSTIN ${esc(store.gstin || "")}</div></div><div style="text-align:right"><h2 style="margin:0">PURCHASE ORDER</h2><div><b>${esc(po.no)}</b></div><div>${date(po.order_date)}</div></div></div>
+          VV.print(`<div class="invoice"><div class="head"><div><h1>${esc(store.name || "Vastraa Villa")}</h1><div>${esc(store.address || "")}</div><div>GSTIN ${esc(store.gstin || "")}</div></div><div style="text-align:right"><h2 style="margin:0">PURCHASE ORDER</h2><div><b>${esc(po.no)}</b></div><div>${date(po.order_date)}</div></div></div>
             <div class="parties"><div><b>Vendor</b><div>${esc(po.vendor)}</div><div>${esc(po.vendor_address || "")} ${esc(po.vendor_city || "")}</div><div>GSTIN ${esc(po.vendor_gstin || "—")}</div></div><div><b>Deliver to</b><div>${esc(po.location)}</div>${po.expected_date ? `<div>By ${date(po.expected_date)}</div>` : ""}</div></div>
             <table><thead><tr><th>#</th><th>Item</th><th class="r">Qty</th><th class="r">Unit cost</th><th class="r">GST</th><th class="r">Amount</th></tr></thead><tbody>${po.items.map((i, k) => `<tr><td>${k + 1}</td><td>${esc(i.name)} (${esc(i.sku)})</td><td class="r">${i.qty}</td><td class="r">${inr2(i.unit_cost)}</td><td class="r">${i.gst_rate}%</td><td class="r">${inr2(i.qty * i.unit_cost)}</td></tr>`).join("")}</tbody></table>
             <p style="text-align:right">Taxable ${inr2(po.subtotal)} · GST ${inr2(po.tax)} · <b>Total ${inr2(po.total)}</b></p>${po.notes ? `<p>${esc(po.notes)}</p>` : ""}<p style="margin-top:40px;text-align:right">Authorised signatory</p></div>`);

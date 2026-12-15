@@ -1,4 +1,4 @@
-/* Vastra Villa back office — core: API client, session, router, layout and shared UI helpers. */
+/* Vastraa Villa back office — core: API client, session, router, layout and shared UI helpers. */
 (function () {
   const VV = (window.VV = { routes: {}, cache: {} });
 
@@ -253,13 +253,13 @@
 
   function renderLogin() {
     document.getElementById("app").innerHTML = `<div class="login"><form class="login-card stack" id="loginForm">
-      <div class="brand"><span class="mark">W</span><div><b>VASTRA VILLA</b><small>Back office</small></div></div>
+      <div class="brand"><span class="mark">W</span><div><b>VASTRAA VILLA</b><small>Back office</small></div></div>
       <div><h1>Sign in</h1><p class="muted" style="margin:4px 0 0">Staff, cashiers and marketplace sellers.</p></div>
       <label class="f">Email <input class="inp" type="email" name="email" autocomplete="username" required></label>
       <label class="f">Password <input class="inp" type="password" name="password" autocomplete="current-password" required></label>
       <label class="f" id="otpRow" hidden>6-digit code from your authenticator app <input class="inp" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
       <button class="btn primary lg" style="width:100%">Sign in</button>
-      <p class="small muted" style="text-align:center;margin:8px 0 0">Selling on Vastra Villa? <a href="#" id="sellerReg">Apply as a seller</a></p>
+      <p class="small muted" style="text-align:center;margin:8px 0 0">Selling on Vastraa Villa? <a href="#" id="sellerReg">Apply as a seller</a></p>
     </form></div>`;
     const f = document.getElementById("loginForm");
     f.onsubmit = async (e) => {
@@ -294,7 +294,7 @@
   function layout() {
     const initials = VV.user.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
     document.getElementById("app").innerHTML = `<div class="shell">
-      <aside class="side" id="side"><div class="brand"><span class="mark">W</span><div><b>VASTRA VILLA</b><small>Back office</small></div></div>
+      <aside class="side" id="side"><div class="brand"><span class="mark">W</span><div><b>VASTRAA VILLA</b><small>Back office</small></div></div>
         <nav class="nav">${NAV.map(([g, items]) => {
           const vis = items.filter(([, , , perms]) => !perms.length || VV.can(...perms)).filter(([k]) => k !== "seller" || VV.user.vendor_id);
           return vis.length ? `${g ? `<div class="nav-group">${g}</div>` : ""}${vis.map(([k, label, ic]) => `<a href="#/${k}" data-nav="${k}">${icon(ic)}${label}</a>`).join("")}` : "";
@@ -330,7 +330,7 @@
     document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === key));
     document.getElementById("side").classList.remove("open");
     document.getElementById("crumb").textContent = def.title;
-    document.title = `${def.title} · Vastra Villa`;
+    document.title = `${def.title} · Vastraa Villa`;
     const page = document.getElementById("page");
     page.innerHTML = `<div class="empty">Loading…</div>`;
     try { await def.render(page, rest); } catch (e) { page.innerHTML = `<div class="card pad"><h3>Couldn't load this page</h3><p class="muted">${esc(e.message)}</p></div>`; }

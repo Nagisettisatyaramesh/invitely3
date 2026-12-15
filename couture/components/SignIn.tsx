@@ -25,7 +25,7 @@ export function SignIn({ onDone }: { onDone?: () => void }) {
     const d = await call<{ need_profile?: boolean; customer?: Customer; created?: boolean }>("POST", "/auth/verify", { phone, code, ...extra });
     if (d.need_profile) return setStep("name");
     setUser(d.customer!);
-    say(d.created ? `Welcome to Vastra Villa, ${d.customer!.name.split(" ")[0]}.` : `Welcome back, ${d.customer!.name.split(" ")[0]}.`);
+    say(d.created ? `Welcome to Vastraa Villa, ${d.customer!.name.split(" ")[0]}.` : `Welcome back, ${d.customer!.name.split(" ")[0]}.`);
     onDone?.();
   });
   return (

@@ -20,7 +20,7 @@ const INTRO: Record<string, string> = {
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Search> }): Promise<Metadata> {
   const s = await searchParams, t = heading(s), only = (k: string) => Object.keys(s).length === 1 && s[k];
-  return { title: t, description: INTRO[t] ?? `Shop ${t} at Vastra Villa.`, alternates: { canonical: only("occasion") ? `/shop?occasion=${s.occasion}` : "/shop" }, robots: s.q ? { index: false } : undefined };
+  return { title: t, description: INTRO[t] ?? `Shop ${t} at Vastraa Villa.`, alternates: { canonical: only("occasion") ? `/shop?occasion=${s.occasion}` : "/shop" }, robots: s.q ? { index: false } : undefined };
 }
 
 export default async function Shop({ searchParams }: { searchParams: Promise<Search> }) {

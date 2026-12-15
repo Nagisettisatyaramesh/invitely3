@@ -79,7 +79,7 @@ r.post("/auth/otp", h(async (req, res) => {
   const code = String(crypto.randomInt(100000, 1000000));
   await q(`INSERT INTO otp_codes(phone, code_hash, expires_at, attempts) VALUES ($1,$2, now() + interval '10 minutes', 0)
     ON CONFLICT (phone) DO UPDATE SET code_hash = $2, expires_at = now() + interval '10 minutes', attempts = 0`, [phone, await bcrypt.hash(code, 8)]);
-  await notify({ query: q }, { channel: "sms", recipient: phone, event: "otp", message: `${code} is your Vastra Villa sign-in code. It expires in 10 minutes.` });
+  await notify({ query: q }, { channel: "sms", recipient: phone, event: "otp", message: `${code} is your Vastraa Villa sign-in code. It expires in 10 minutes.` });
   // Without an SMS provider configured, development builds return the code so sign-in can be tested locally.
   res.json({ sent: true, dev_code: DEV && !process.env.SMS_API_KEY ? code : undefined });
 }));
@@ -261,7 +261,7 @@ r.post("/pay/razorpay/order", h(async (req, res) => {
   }).then((x) => x.json());
   if (!rz.id) throw new HttpError(502, "Couldn't start the payment — please try again");
   await q("UPDATE orders SET gateway_order_id = $2 WHERE id = $1", [o.id, rz.id]);
-  res.json({ key: RZP.key, razorpay_order_id: rz.id, amount: due, currency: "INR", name: "Vastra Villa", order_no: o.no, prefill: { name: o.ship_name, contact: o.ship_phone } });
+  res.json({ key: RZP.key, razorpay_order_id: rz.id, amount: due, currency: "INR", name: "Vastraa Villa", order_no: o.no, prefill: { name: o.ship_name, contact: o.ship_phone } });
 }));
 /** Mark the order that owns this Razorpay order as paid. The signature only proves the two Razorpay ids belong together,
     so the gateway order must also be the one we created for this order. Safe to call twice (browser + webhook). */

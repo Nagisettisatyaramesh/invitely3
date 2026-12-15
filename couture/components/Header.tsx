@@ -24,8 +24,8 @@ export const NAV: [string, string, string?, MenuKey?][] = [
 const DOORS: [string, string][] = [["Shop all", "/shop"], ["New Arrivals", "/shop?sort=new"], ...NAV.map(([l, h]): [string, string] => [l, h]), ["Lookbook", "/lookbook"], ["Our Story", "/our-story"]];
 
 export const Wordmark = ({ className }: { className?: string }) => (
-  <Link href="/" aria-label="Vastra Villa, home" className={cx("font-serif font-bold uppercase py-3.5 tracking-[0.08em] whitespace-nowrap leading-none", className)}>
-    Vastra Villa
+  <Link href="/" aria-label="Vastraa Villa, home" className={cx("font-serif font-bold uppercase py-3.5 tracking-[0.08em] max-[385px]:text-[0.86rem]! max-[385px]:tracking-normal whitespace-nowrap leading-none", className)}>
+    Vastraa Villa
   </Link>
 );
 
@@ -136,7 +136,7 @@ export function MobileMenu({ collections }: { collections: Collection[] }) {
     <Dialog open={panel === "menu"} onClose={() => open(null)} label="Menu" className="on-dark fade-in m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-y-auto bg-burgundy text-ivory">
       <div className="flex min-h-full flex-col px-[var(--gut)] pb-10">
         <div className="flex h-[var(--head)] items-center justify-between">
-          <span className="font-serif text-[1.06rem] font-bold uppercase tracking-[0.08em]">Vastra Villa</span>
+          <span className="font-serif text-[1.06rem] font-bold uppercase tracking-[0.08em]">Vastraa Villa</span>
           <button className="-mr-2.5 grid size-11 place-items-center" onClick={() => open(null)} aria-label="Close menu"><CloseIcon /></button>
         </div>
         <nav aria-label="Menu" className="mt-5 grid">

@@ -273,7 +273,7 @@ async function createOrder(c, input) {
 
   // notifications
   await notify(c, { channel: "admin", event: "new_order", message: `New ${channel} order ${no} — ₹${total.toLocaleString("en-IN")}`, payload: { order_id: order.id } });
-  await notifyCustomer(c, customer, "order_placed", `Vastra Villa: thank you! Order ${no} for ₹${total.toLocaleString("en-IN")} is confirmed.`, { order_no: no });
+  await notifyCustomer(c, customer, "order_placed", `Vastraa Villa: thank you! Order ${no} for ₹${total.toLocaleString("en-IN")} is confirmed.`, { order_no: no });
 
   return (await c.query("SELECT o.*, i.no AS invoice_no FROM orders o LEFT JOIN invoices i ON i.order_id = o.id WHERE o.id = $1", [order.id])).rows[0];
 }
@@ -363,7 +363,7 @@ async function setOrderStatus(c, order_id, status, { note, user_id, refund_to = 
   }
   const customer = o.customer_id ? (await c.query("SELECT * FROM customers WHERE id = $1", [o.customer_id])).rows[0] : null;
   const msg = { confirmed: "is confirmed", packed: "is packed", shipped: "has been shipped", delivered: "has been delivered", cancelled: "has been cancelled", returned: "return is complete" }[status];
-  if (msg) await notifyCustomer(c, customer, `order_${status}`, `Vastra Villa: your order ${o.no} ${msg}.`, { order_no: o.no });
+  if (msg) await notifyCustomer(c, customer, `order_${status}`, `Vastraa Villa: your order ${o.no} ${msg}.`, { order_no: o.no });
 }
 
 module.exports = { setting, moveStock, syncProductStatus, post, notify, notifyCustomer, unitPrice, shippingQuote, applyCoupon, cartDiscount,

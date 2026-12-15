@@ -24,7 +24,7 @@ export function Invoice({ no }: { no: string }) {
   return (
     <section className="mx-auto max-w-[900px] bg-white px-6 py-12 sm:px-14 print:p-0">
       <div className="flex flex-wrap justify-between gap-8">
-        <div><p className="font-serif text-2xl tracking-[0.14em] uppercase">Vastra Villa</p><p className="small mt-3 whitespace-pre-line text-soft">{[s.legal_name, s.address, s.phone, s.email].filter(Boolean).join("\n")}</p>{s.gstin && <p className="small num">GSTIN {s.gstin}</p>}</div>
+        <div><p className="font-serif text-2xl tracking-[0.14em] uppercase">Vastraa Villa</p><p className="small mt-3 whitespace-pre-line text-soft">{[s.legal_name, s.address, s.phone, s.email].filter(Boolean).join("\n")}</p>{s.gstin && <p className="small num">GSTIN {s.gstin}</p>}</div>
         <div className="sm:text-right"><h1 className="h2">Tax invoice</h1><p className="mt-3 num">{i.no}<br />{day(i.invoice_date)}<br />Order {o.no}</p></div>
       </div>
       {o.status === "cancelled" && <p className="err mt-6">This order was cancelled.</p>}

@@ -143,7 +143,7 @@ r.get("/site", h(async (req, res) => {
   const zones = await all("SELECT name, standard_rate, express_rate, free_above, eta_days FROM shipping_zones ORDER BY sort");
   res.json({
     content,
-    store: { name: store.name || "Vastra Villa", legalName: store.legal_name || null, address: real(store.address), phone: real(store.phone), email: real(store.email), gstin: /AAAAA0000A/.test(store.gstin || "") ? null : store.gstin || null },
+    store: { name: store.name || "Vastraa Villa", legalName: store.legal_name || null, address: real(store.address), phone: real(store.phone), email: real(store.email), gstin: /AAAAA0000A/.test(store.gstin || "") ? null : store.gstin || null },
     delivery: { zones, codFee: (await setting(db, "cod_fee")) ?? 49, codLimit: (await setting(db, "cod_limit")) ?? 50000, freeAbove: zones.length && zones.every((z) => z.free_above === zones[0].free_above) ? zones[0].free_above : null },
     exhibitions: await all("SELECT name, city, address, starts_on, ends_on FROM locations WHERE type = 'exhibition' AND active AND starts_on IS NOT NULL AND (ends_on IS NULL OR ends_on >= current_date) ORDER BY starts_on")
   });

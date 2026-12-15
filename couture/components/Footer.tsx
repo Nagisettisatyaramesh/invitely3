@@ -31,7 +31,7 @@ export function Footer({ site, collections, demo }: { site: Site; collections: C
             <ul className="flex flex-wrap gap-6">{social.map(([k, v]) => <li key={k}><a className="lnk capitalize" href={v} target="_blank" rel="noopener noreferrer">{k}</a></li>)}</ul>
           </div>
         )}
-        <p aria-hidden className="mt-[clamp(64px,9vw,150px)] text-center font-serif text-[clamp(2.4rem,12.2vw,14.5rem)] leading-[0.8] font-bold tracking-[-0.05em] whitespace-nowrap text-white/12 uppercase">Vastra Villa</p>
+        <p aria-hidden className="mt-[clamp(64px,9vw,150px)] text-center font-serif text-[clamp(2.4rem,12.2vw,14.5rem)] leading-[0.8] font-bold tracking-[-0.05em] whitespace-nowrap text-white/12 uppercase">Vastraa Villa</p>
         <div className="mt-12 flex flex-wrap justify-between gap-x-8 gap-y-3 small text-white/85">
           <span>© {new Date().getFullYear()} {site.store.legalName ?? site.store.name}</span>
           {demo && <span>Demonstration catalogue: products, prices and photographs are samples.</span>}

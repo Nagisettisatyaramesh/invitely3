@@ -54,7 +54,7 @@ r.put("/customers/:id(\\d+)", staff("customers.write"), h(async (req, res) => {
   const c = await update({ query: q }, "customers", req.params.id, cleanCustomer(req.body));
   if (before && before.b2b_status !== "approved" && c.b2b_status === "approved") {
     await q("UPDATE customers SET type = 'b2b' WHERE id = $1", [c.id]);
-    await notifyCustomer({ query: q }, c, "b2b_approved", "Vastra Villa: your retailer account is approved. Wholesale prices are now visible when you sign in.");
+    await notifyCustomer({ query: q }, c, "b2b_approved", "Vastraa Villa: your retailer account is approved. Wholesale prices are now visible when you sign in.");
   }
   await log(req, "update", "customer", c.id, req.body);
   res.json(c);
