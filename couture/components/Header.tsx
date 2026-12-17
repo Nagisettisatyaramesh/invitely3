@@ -13,19 +13,22 @@ import { Photo } from "./ui/Photo";
 
 /* label, address, the home page section it belongs to, the menu it opens */
 export const NAV: [string, string, string?, MenuKey?][] = [
+  ["Home", "/#home", "home"],
   ["Try the Look", "/#look", "look"],
   ["Pick a Silk", "/#silk", "silk"],
   ["The Rack", "/#rack", "rack"],
   ["The Muse", "/#muse", "muse"],
   ["Bridal", "/#bridal", "bridal", "Wedding"],
+  ["The Weave", "/#weave", "weave"],
   ["Collections", "/collections", undefined, "Collections"]
 ];
 /* the phone menu has room for every door */
 const DOORS: [string, string][] = [["Shop all", "/shop"], ["New Arrivals", "/shop?sort=new"], ...NAV.map(([l, h]): [string, string] => [l, h]), ["Lookbook", "/lookbook"], ["Our Story", "/our-story"]];
 
 export const Wordmark = ({ className }: { className?: string }) => (
-  <Link href="/" aria-label="Vastraa Villa, home" className={cx("font-serif font-bold uppercase py-3.5 tracking-[0.08em] max-[385px]:text-[0.86rem]! max-[385px]:tracking-normal whitespace-nowrap leading-none", className)}>
+  <Link href="/" aria-label="Vastraa Villa, home" className={cx("font-logo py-2 text-center whitespace-nowrap leading-none max-[385px]:text-[1.08rem]!", className)}>
     Vastraa Villa
+    <span aria-hidden className="mt-1 block font-sans text-[0.62rem] tracking-[0.02em] opacity-85">Digital Couture House</span>
   </Link>
 );
 
@@ -55,7 +58,7 @@ export function Header({ announcement, menu, collections }: { announcement: { te
   }, [mega]);
   useEffect(() => {
     const on = () => {
-      const y = scrollY, free = path === "/" ? innerHeight * 0.6 : 12;
+      const y = scrollY, free = path === "/" ? innerHeight * 3.2 : 12;
       set((s) => {
         const next = y > free && y > last.current + 4 ? true : y < last.current - 4 || y <= free ? false : s;
         return next;
@@ -70,13 +73,27 @@ export function Header({ announcement, menu, collections }: { announcement: { te
   const [spot, setSpot] = useState("");
   useEffect(() => {
     if (path !== "/") return;
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setSpot(e.target.id)), { rootMargin: "-45% 0px -50% 0px" });
-    ["home", ...NAV.flatMap((n) => n[2] ?? []), "weave"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
+    let raf = 0;
+    const look = () => {
+      raf = 0;
+      const line = innerHeight * 0.48, here = NAV.find(([, , id]) => { const r = id && document.getElementById(id)?.getBoundingClientRect(); return r && r.top <= line && r.bottom > line; });
+      if (here) setSpot(here[2]!);
+    };
+    const on = () => { raf ||= requestAnimationFrame(look); };
+    on();
+    addEventListener("scroll", on, { passive: true });
+    addEventListener("resize", on);
+    return () => { cancelAnimationFrame(raf); removeEventListener("scroll", on); removeEventListener("resize", on); };
   }, [path]);
+  // choosing a section whose address is already showing changes nothing for the router, so go there ourselves
+  useEffect(() => {
+    const again = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>("a[href*='#']");
+      if (a && a.hash && a.href === location.href && !e.metaKey && !e.ctrlKey) setTimeout(() => document.getElementById(a.hash.slice(1))?.scrollIntoView(), 60);
+    };
+    document.addEventListener("click", again);
+    return () => document.removeEventListener("click", again);
+  }, []);
   const item = "relative grid size-11 place-items-center transition-opacity hover:opacity-65";
 
   return (
@@ -88,18 +105,18 @@ export function Header({ announcement, menu, collections }: { announcement: { te
         </div>
       )}
       <header ref={bar} onPointerLeave={(e) => e.pointerType === "mouse" && hover(null, 160)} onClick={(e) => { if ((e.target as HTMLElement).closest("a")) { clearTimeout(wait.current); setMega(null); } }} className={cx("no-print pointer-events-none inset-x-0 top-0 z-40 px-[clamp(10px,2vw,28px)] pt-3 pb-1 transition-transform duration-500 ease-silk", path === "/" ? "fixed" : "sticky", hidden && !mega && "-translate-y-[130%]")}>
-        <div className="on-dark pointer-events-auto mx-auto flex h-[62px] max-w-[1240px] items-center justify-between gap-3 rounded-full bg-[linear-gradient(180deg,#7a1533,#5b0f26)] pr-2 pl-3 text-white shadow-[0_14px_34px_-14px_rgb(42_7_18/0.75),inset_0_1px_0_rgb(255_255_255/0.16)] nav:pl-7">
+        <div className={cx(path === "/" && "drop-in", "on-dark pointer-events-auto mx-auto flex h-[64px] max-w-[1400px] items-center justify-between gap-3 rounded-full bg-[linear-gradient(180deg,#7a1533,#5b0f26)] pr-2 pl-3 text-white shadow-[0_14px_34px_-14px_rgb(42_7_18/0.75),inset_0_1px_0_rgb(255_255_255/0.16)] nav:pl-7")}>
           <div className="flex items-center nav:hidden">
             <button className={item} onClick={() => shop.open("menu")} aria-label="Open menu"><MenuIcon /></button>
             <button className={cx(item, "max-[359px]:hidden")} onClick={() => shop.open("search")} aria-label="Search"><SearchIcon /></button>
           </div>
-          <Wordmark className="text-[clamp(1rem,1.3vw,1.2rem)]" />
+          <Wordmark className="text-[clamp(1.2rem,1.5vw,1.45rem)]" />
           <nav aria-label="Main" className="hidden items-center nav:flex">
             {NAV.map(([label, href, id, key]) => {
               const on = path === "/" ? Boolean(id) && spot === id : path === href;
               return (
                 <div key={label} className="flex items-center" onPointerEnter={(e) => e.pointerType === "mouse" && hover(key ?? null, mega ? 60 : 130)}>
-                  <Link href={href} aria-current={on ? "true" : undefined} className={cx("rounded-full px-[clamp(9px,1.05vw,16px)] py-2 text-[0.94rem] whitespace-nowrap transition-colors duration-300", on ? "bg-gold font-semibold text-night" : "hover:bg-white/12")}>{label}</Link>
+                  <Link href={href} aria-current={on ? "true" : undefined} className={cx("rounded-full px-[clamp(7px,0.9vw,15px)] py-2 text-[clamp(0.84rem,1.02vw,0.95rem)] whitespace-nowrap transition-colors duration-300", on ? "bg-gold font-semibold text-night" : "hover:bg-white/12")}>{label}</Link>
                   {key && (
                     <button data-mega={key} aria-expanded={mega === key} aria-controls="mega" aria-label={`${label} menu`} className="-ml-1.5 grid h-11 w-6 place-items-center" onClick={() => { clearTimeout(wait.current); setShown(key); setMega(mega === key ? null : key); }}>
                       <ChevronIcon className={cx("size-3.5 transition-transform duration-300", mega === key && "rotate-180")} />
@@ -115,7 +132,7 @@ export function Header({ announcement, menu, collections }: { announcement: { te
             <Link className={item} href="/wishlist" aria-label={`Wishlist, ${shop.wish.length} saved`}><HeartIcon /><Count n={shop.wish.length} /></Link>
             <button className={cx(item, "mr-1.5")} onClick={() => shop.open("bag")} aria-label={`Shopping bag, ${shop.count} items`}><BagIcon /><Count n={shop.count} /></button>
             <div className="flex items-center rounded-full bg-crimson transition-colors hover:bg-[#d91f3d] max-nav:hidden" onPointerEnter={(e) => e.pointerType === "mouse" && hover("Shop", mega ? 60 : 130)}>
-              <Link href="/shop" className="flex h-11 items-center pl-5 font-semibold whitespace-nowrap">Shop all</Link>
+              <Link href="/shop" className="flex h-11 items-center pl-5 font-semibold whitespace-nowrap">Visit the store</Link>
               <button data-mega="Shop" aria-expanded={mega === "Shop"} aria-controls="mega" aria-label="Shop menu" className="grid h-11 w-10 place-items-center" onClick={() => { clearTimeout(wait.current); setShown("Shop"); setMega(mega === "Shop" ? null : "Shop"); }}><ChevronIcon className={cx("size-4 transition-transform duration-300", mega === "Shop" && "rotate-180")} /></button>
             </div>
           </div>

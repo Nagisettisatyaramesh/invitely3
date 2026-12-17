@@ -9,6 +9,7 @@ import { PickSilk } from "@/components/home/PickSilk";
 import { Rack } from "@/components/home/Rack";
 import { Reviews, Story } from "@/components/home/sections";
 import { Stories } from "@/components/home/Stories";
+import { Swag } from "@/components/home/Swag";
 import { Ticker } from "@/components/home/Ticker";
 import { TryLook } from "@/components/home/TryLook";
 import { RecentlyViewed } from "@/components/product";
@@ -42,6 +43,9 @@ export default async function Page() {
     <>
       <Hero hero={site.content.hero ?? {}} tagline={TAGLINE} />
       {/* each section sits in its own boundary, so phones wake the page up in short steps rather than one long one */}
+      <div className="relative z-10 -mt-[100svh]">
+        <Swag words={[...new Set(sarees.map((p) => p.category))]} />
+        <div className="bg-ivory">
       <Suspense><Moods /></Suspense>
       <Suspense><TryLook looks={looks} /></Suspense>
       <Suspense><PickSilk sarees={sarees} /></Suspense>
@@ -53,6 +57,8 @@ export default async function Page() {
       <Suspense><Story story={site.content.story ?? {}} /></Suspense>
       <Suspense><Reviews items={home.reviews} /></Suspense>
       <Suspense><RecentlyViewed /></Suspense>
+        </div>
+      </div>
       <Ticker items={news} />
     </>
   );

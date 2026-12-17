@@ -14,7 +14,7 @@ export const Arrows = ({ onGo, what, className }: { onGo: (d: 1 | -1) => void; w
 );
 
 /** A sideways rail: native swipe on touch, drag with a mouse, arrow buttons, and an opening position in the middle of the line-up. */
-export function Rail({ label, what, head, className, children }: { label: string; what: string; head?: React.ReactNode; className?: string; children: React.ReactNode }) {
+export function Rail({ label, what, head, hint, className, children }: { label: string; what: string; head?: React.ReactNode; hint?: string; className?: string; children: React.ReactNode }) {
   const el = useRef<HTMLDivElement>(null), drag = useRef<{ x: number; left: number; moved: boolean } | null>(null), [held, setHeld] = useState(false);
   useEffect(() => {
     const t = el.current;
@@ -28,7 +28,7 @@ export function Rail({ label, what, head, className, children }: { label: string
     <>
       <div className="wrap flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
         {head}
-        <Arrows onGo={go} what={what} />
+        <div className="flex items-end gap-8">{hint && <p className="max-w-[30ch] text-right text-soft max-md:hidden">{hint}</p>}<Arrows onGo={go} what={what} /></div>
       </div>
       <div ref={el} role="group" aria-label={label} tabIndex={0} className={cx("rail", held && "held", className)}
         onPointerDown={(e) => { if (e.pointerType === "mouse" && e.button === 0) drag.current = { x: e.clientX, left: el.current!.scrollLeft, moved: false }; }}

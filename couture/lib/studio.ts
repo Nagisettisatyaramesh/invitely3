@@ -50,8 +50,8 @@ export function poster(hue: string | null): { bg: string; ink: string } {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt((hue ?? "#8e0f2b").slice(i, i + 2), 16) / 255);
   const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min, l = (max + min) / 2, s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
   const h = !d ? 0 : 60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4);
-  if (s < 0.14 && l < 0.3) return { bg: "linear-gradient(165deg,#3a3744,#121016)", ink: "#f3b43c" };
-  if (l > 0.66) return { bg: `linear-gradient(165deg,hsl(${h} 78% 78%),hsl(${h} 62% 60%))`, ink: "#2a0712" };
+  if (s < 0.14 && l < 0.3) return { bg: "#1d1a24", ink: "#f3b43c" };
+  if (l > 0.66) return { bg: `hsl(${h} 74% 68%)`, ink: "#2a0712" };
   const bright = h > 28 && h < 70, L = bright ? 52 : 38;
-  return { bg: `linear-gradient(165deg,hsl(${h} 82% ${L + 8}%),hsl(${h} 86% ${L - 6}%))`, ink: bright ? "#2a0712" : "#fff" };
+  return { bg: `hsl(${h} 88% ${L}%)`, ink: bright ? "#2a0712" : "#fff" };
 }

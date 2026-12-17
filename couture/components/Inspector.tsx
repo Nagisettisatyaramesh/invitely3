@@ -104,7 +104,7 @@ function Bench({ p, shot = 0, onShot, className, priority, whole, onFull, paused
       className={cx("ph h-full select-none", whole && "bg-transparent!", zoomed ? (held ? "cursor-grabbing touch-none" : "cursor-grab touch-none") : "cursor-zoom-in touch-pan-y")}
       onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={(e) => { if (!zoomed && fingers.current.has(e.pointerId)) { fingers.current.delete(e.pointerId); setHeld(false); } }}
       onWheel={whole ? (e) => go(z.k * (e.deltaY < 0 ? 1.18 : 0.85), zoomed ? undefined : point(e)) : undefined}>
-      <Pic key={src} src={src} alt={p.photos[shot]?.label ? `${p.name}, ${p.photos[shot].label}` : p.name} fill quality={82} priority={priority} draggable={false} sizes={zoomed ? "300vw" : whole ? "100vw" : "(min-width:768px) 56vw, 100vw"}
+      <Pic key={src} src={src} alt={p.photos[shot]?.label ? `${p.name}, ${p.photos[shot].label}` : p.name} fill quality={86} priority={priority} draggable={false} sizes={zoomed ? "300vw" : whole ? "100vw" : "(min-width:768px) 56vw, 100vw"}
         className={cx("fade-in", !held && "transition-transform duration-700 ease-silk", whole && "object-contain!")} style={{ objectPosition: whole ? "50% 50%" : p.focus.split(" ")[0] + " 30%", transform: `scale(${z.k})`, transformOrigin: `${z.x}% ${z.y}%` }} />
     </div>
   );

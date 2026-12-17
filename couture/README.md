@@ -51,11 +51,12 @@ For the speed customers will see, use `npm.cmd run build` and then `npm.cmd star
 `server/db/schema.sql` is the whole schema and is safe to run again; `npm run migrate` applies it. `npm run setup` also loads 24 demonstration sarees, so do not use it on a database that already has your data.
 
 ## Put it online
-Deployed on Vercel (team `ramesh22`) as two projects, separate from the older static `vastra-villa` project:
+Deployed on Vercel (team `ramesh22`) as separate projects, apart from the older static `vastra-villa` project:
 
 | Project | Folder | Address |
 |---|---|---|
 | `vastra-villa-couture` | `couture/` | https://vastra-villa-couture.vercel.app (back office at `/admin`) |
+| `vastraa-villa-boutique` | `couture/`, branch `feature/silk-boutique` | https://vastraa-villa-boutique.vercel.app (back office at `/admin`) |
 | `vastra-villa-api` | `server/`, with a copy of `admin/` | https://vastra-villa-api.vercel.app |
 
 The database is Prisma Postgres (`vastra-villa-db`, Singapore) and uploads go to Vercel Blob (`vastra-villa-uploads`). Deployments are made by hand, API first:
@@ -99,3 +100,5 @@ node test/shop.js
 - **Add to bag** and **Buy now** check live stock first. Buy now adds to the bag and opens checkout, so anything already in the bag is included.
 - After updating, run `node db/migrate.js` in `server/` and deploy the API before the website: the homepage reads new data from it.
 - Motion uses CSS and GSAP. Framer Motion was left out because nothing needed it.
+
+The boutique in the hero is drawn by `scripts/boutique` (run `walk.js` in the page served by `serve.mjs`). The two seated women come from one free-licence photograph, Pexels 16132281; their sarees are not shop items.

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter_Tight } from "next/font/google";
+import { Anton, Inter_Tight, Playfair_Display } from "next/font/google";
 import { BagDrawer, Toast } from "@/components/BagDrawer";
 import { Footer } from "@/components/Footer";
 import { Header, MobileMenu, Search } from "@/components/Header";
@@ -12,6 +12,7 @@ import "./globals.css";
 
 const tight = Inter_Tight({ subsets: ["latin", "latin-ext"], variable: "--font-tight", display: "swap" });
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton", display: "swap", preload: false });
+const logo = Playfair_Display({ subsets: ["latin"], weight: "500", variable: "--font-playfair", display: "swap" });
 
 export const viewport: Viewport = { themeColor: "#5b0f26", width: "device-width", initialScale: 1 };
 export const metadata: Metadata = {
@@ -28,7 +29,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const announcement = a?.text ? { text: a.text, link: a.link } : free ? { text: `Complimentary shipping in India above ${inr(free)}`, link: "/shipping-returns" } : null;
   const org = { "@context": "https://schema.org", "@type": "Organization", name: site.store.name, url: SITE_URL, ...(site.store.email && { email: site.store.email }), ...(site.store.phone && { telephone: site.store.phone }), sameAs: Object.values(site.content.social) };
   return (
-    <html lang="en-IN" className={`${tight.variable} ${anton.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en-IN" className={`${tight.variable} ${anton.variable} ${logo.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org).replace(/</g, "\\u003c") }} />
         <ShopProvider>
